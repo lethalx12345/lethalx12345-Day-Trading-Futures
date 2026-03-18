@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candlestick Pattern Guide — Advanced Scalping & Day Trading</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">
+    <div class="logo-badge">CS</div>
+    <div>
+      <div class="header-title">Candlestick Pattern Reference</div>
+      <div class="header-meta">ADVANCED SCALPING & DAY TRADING · NQ/ES FUTURES</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <span class="annotation ann-ok">● LIVE REFERENCE</span>
+    <span class="header-tag">v2.0 PRO</span>
+  </div>
+</div>
+
+<div class="ticker-bar">
+  <div class="ticker-item"><span class="ticker-sym">NQ</span><span class="ticker-up">▲ 21,402.50</span><span style="color:var(--text-dim);font-size:10px">+0.42%</span></div>
+  <div class="ticker-item"><span class="ticker-sym">ES</span><span class="ticker-up">▲ 5,874.25</span><span style="color:var(--text-dim);font-size:10px">+0.31%</span></div>
+  <div class="ticker-item"><span class="ticker-sym">RTY</span><span class="ticker-dn">▼ 2,198.60</span><span style="color:var(--text-dim);font-size:10px">-0.18%</span></div>
+  <div class="ticker-item"><span class="ticker-sym">VIX</span><span class="ticker-dn">▼ 14.22</span><span style="color:var(--text-dim);font-size:10px">-3.1%</span></div>
+  <div class="ticker-item"><span class="ticker-sym">TICK</span><span class="ticker-up">+420</span></div>
+  <div class="ticker-item"><span class="ticker-sym">AD LINE</span><span class="ticker-up">+1,840</span></div>
+</div>
+
+<div class="main">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Foundation</div>
+      <div class="sidebar-item active" onclick="show('anatomy')"><span class="sidebar-dot dot-accent"></span>Candle Anatomy</div>
+      <div class="sidebar-item" onclick="show('ta-theory')"><span class="sidebar-dot dot-accent"></span>TA Theory</div>
+      <div class="sidebar-item" onclick="show('mtf')"><span class="sidebar-dot dot-accent"></span>Multi-Timeframe</div>
+      <div class="sidebar-item" onclick="show('volume')"><span class="sidebar-dot dot-accent"></span>Volume & Order Flow</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Bullish Patterns</div>
+      <div class="sidebar-item" onclick="show('bull-single')"><span class="sidebar-dot dot-bull"></span>Single Candle</div>
+      <div class="sidebar-item" onclick="show('bull-multi')"><span class="sidebar-dot dot-bull"></span>Multi Candle</div>
+      <div class="sidebar-item" onclick="show('bull-continuation')"><span class="sidebar-dot dot-bull"></span>Continuation</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Bearish Patterns</div>
+      <div class="sidebar-item" onclick="show('bear-single')"><span class="sidebar-dot dot-bear"></span>Single Candle</div>
+      <div class="sidebar-item" onclick="show('bear-multi')"><span class="sidebar-dot dot-bear"></span>Multi Candle</div>
+      <div class="sidebar-item" onclick="show('bear-continuation')"><span class="sidebar-dot dot-bear"></span>Continuation</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Neutral / Indecision</div>
+      <div class="sidebar-item" onclick="show('neutral')"><span class="sidebar-dot dot-neutral"></span>Indecision Patterns</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Advanced</div>
+      <div class="sidebar-item" onclick="show('confluence')"><span class="sidebar-dot dot-accent"></span>Confluence Trading</div>
+      <div class="sidebar-item" onclick="show('risk')"><span class="sidebar-dot dot-accent"></span>Risk Management</div>
+      <div class="sidebar-item" onclick="show('playbook')"><span class="sidebar-dot dot-accent"></span>Scalping Playbook</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Market Psychology</div>
+      <div class="sidebar-item" onclick="show('psych-discipline')"><span class="sidebar-dot" style="background:#b388ff;box-shadow:0 0 8px rgba(179,136,255,0.4)"></span>Emotional Discipline</div>
+      <div class="sidebar-item" onclick="show('psych-biases')"><span class="sidebar-dot" style="background:#b388ff;box-shadow:0 0 8px rgba(179,136,255,0.4)"></span>Cognitive Biases</div>
+      <div class="sidebar-item" onclick="show('psych-models')"><span class="sidebar-dot" style="background:#b388ff;box-shadow:0 0 8px rgba(179,136,255,0.4)"></span>Mental Models</div>
+      <div class="sidebar-item" onclick="show('psych-routine')"><span class="sidebar-dot" style="background:#b388ff;box-shadow:0 0 8px rgba(179,136,255,0.4)"></span>Session Routines</div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- ═══════════════ ANATOMY ═══════════════ -->
+    <div id="anatomy" class="section active">
+      <div class="section-header">
+        <div>
+          <div class="section-sub">Foundation</div>
+          <div class="section-title">Candle Anatomy</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="theory-block" style="margin-bottom:16px;">
+            <div class="theory-title">The Four Price Points</div>
+            <div style="display:flex;gap:24px;align-items:center;">
+              <svg width="80" height="160" viewBox="0 0 80 160">
+                <!-- Wick -->
+                <line x1="40" y1="10" x2="40" y2="40" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="40" y1="120" x2="40" y2="150" stroke="#00e676" stroke-width="1.5"/>
+                <!-- Body -->
+                <rect x="20" y="40" width="40" height="80" fill="rgba(0,230,118,0.15)" stroke="#00e676" stroke-width="1.5"/>
+                <!-- Labels -->
+                <text x="56" y="14" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">HIGH</text>
+                <text x="56" y="44" fill="#00e676" font-size="9" font-family="Share Tech Mono">CLOSE</text>
+                <text x="56" y="124" fill="#00e676" font-size="9" font-family="Share Tech Mono">OPEN</text>
+                <text x="56" y="154" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">LOW</text>
+                <!-- Dashes -->
+                <line x1="60" y1="10" x2="56" y2="10" stroke="#3a5060" stroke-width="1"/>
+                <line x1="60" y1="40" x2="56" y2="40" stroke="#3a5060" stroke-width="1"/>
+                <line x1="60" y1="120" x2="56" y2="120" stroke="#3a5060" stroke-width="1"/>
+                <line x1="60" y1="150" x2="56" y2="150" stroke="#3a5060" stroke-width="1"/>
+              </svg>
+              <svg width="80" height="160" viewBox="0 0 80 160">
+                <line x1="40" y1="10" x2="40" y2="40" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="40" y1="120" x2="40" y2="150" stroke="#ff3d5a" stroke-width="1.5"/>
+                <rect x="20" y="40" width="40" height="80" fill="rgba(255,61,90,0.15)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <text x="56" y="14" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">HIGH</text>
+                <text x="56" y="44" fill="#ff3d5a" font-size="9" font-family="Share Tech Mono">OPEN</text>
+                <text x="56" y="124" fill="#ff3d5a" font-size="9" font-family="Share Tech Mono">CLOSE</text>
+                <text x="56" y="154" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">LOW</text>
+                <line x1="60" y1="10" x2="56" y2="10" stroke="#3a5060" stroke-width="1"/>
+                <line x1="60" y1="40" x2="56" y2="40" stroke="#3a5060" stroke-width="1"/>
+                <line x1="60" y1="120" x2="56" y2="120" stroke="#3a5060" stroke-width="1"/>
+                <line x1="60" y1="150" x2="56" y2="150" stroke="#3a5060" stroke-width="1"/>
+              </svg>
+              <div>
+                <div class="theory-text">
+                  <p><strong>OHLC</strong> — Open, High, Low, Close define every candle.</p>
+                  <p><span class="bull-text">Bullish candle:</span> Close &gt; Open. Body fills green.</p>
+                  <p><span class="bear-text">Bearish candle:</span> Open &gt; Close. Body fills red.</p>
+                  <p>The <strong>upper wick</strong> = high above body. The <strong>lower wick</strong> = low below body. Wicks represent <strong>rejected price levels</strong> — critical for scalping context.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="theory-block">
+            <div class="theory-title">Body & Wick Interpretation</div>
+            <div class="theory-text">
+              <p><strong>Large body, small wicks</strong> → strong directional conviction. Momentum traders aggressively pushed price with little opposition.</p>
+              <p><strong>Small body, large wicks</strong> → indecision or violent rejection. Order flow contested at both extremes. High probability reversal context.</p>
+              <p><strong>Upper wick dominance</strong> → sellers absorbing buy-side aggression. Look for supply zones, exhaustion prints near VWAP extensions.</p>
+              <p><strong>Lower wick dominance</strong> → buyers absorbing sell-side aggression. Demand zones, support reclaim setups.</p>
+              <p>For <span class="highlight">NQ/ES scalping</span>: A candle closing in the top 25% of its range on expanding volume is a high-conviction continuation signal on 1m/3m charts.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="theory-block" style="margin-bottom:16px;">
+            <div class="theory-title">Candle Anatomy Metrics</div>
+            <ul class="checklist">
+              <li class="ok"><span class="ck-icon">▶</span><div><strong>Body %</strong> = (|Close − Open| / (High − Low)) × 100. Body &gt;60% = momentum candle. Body &lt;20% = indecision.</div></li>
+              <li class="ok"><span class="ck-icon">▶</span><div><strong>Upper Wick %</strong> = (High − Max(O,C)) / Range × 100. &gt;40% signals sell-side absorption overhead.</div></li>
+              <li class="ok"><span class="ck-icon">▶</span><div><strong>Lower Wick %</strong> = (Min(O,C) − Low) / Range × 100. &gt;40% signals buy-side absorption below.</div></li>
+              <li><span class="ck-icon">▶</span><div><strong>Close Position</strong>: Top third = bull strength. Middle = neutral. Bottom third = bear strength.</div></li>
+              <li class="warn"><span class="ck-icon">⚠</span><div>Never trade a candle pattern in isolation. Context: trend, volume, session time, prior structure.</div></li>
+            </ul>
+          </div>
+
+          <div class="theory-block">
+            <div class="theory-title">NQ/ES Specific Notes</div>
+            <div class="theory-text">
+              <p><strong>Tick size:</strong> NQ = 0.25pt ($5), ES = 0.25pt ($12.50). Candle analysis must account for overnight gaps and cash open volatility expansion.</p>
+              <p><strong>Key sessions for scalping:</strong></p>
+              <p>· <span class="highlight">RTH Open 9:30–10:30 ET</span> — highest volume, widest spreads, strongest signals<br>
+              · <span class="highlight">Midday 11:30–13:00 ET</span> — low volume, false breakouts common, fade patterns<br>
+              · <span class="highlight">Power Hour 15:00–16:00 ET</span> — institutional rebalancing, strong directional moves</p>
+              <p><strong>ATR context:</strong> A pattern on a 1m chart where the candle range &lt;10% of daily ATR is low significance. Target patterns where individual candle range is &gt;25% of your expected daily ATR for that session.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TA THEORY ═══════════════ -->
+    <div id="ta-theory" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub">Foundation</div>
+          <div class="section-title">Technical Analysis Theory</div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">Market Microstructure — What Candles Really Show</div>
+        <div class="theory-text">
+          <p>Candlestick charts are a <strong>compressed auction record</strong>. Each candle represents the net outcome of thousands of competing orders within a defined time window. Understanding the <span class="highlight">order flow mechanics</span> behind each candle is what separates professional scalpers from retail pattern-matchers.</p>
+          <p><strong>Price discovery process:</strong> The high and low of any candle mark the <em>extremes of the auction</em> — prices where the market found no willing counterparty. The body marks where the auction <em>settled</em>. Wicks are failed auctions: price went there, found no acceptance, and returned.</p>
+          <p><strong>For NQ/ES futures:</strong> Candle formation is heavily influenced by large participant footprints. A single institutional order of 500+ contracts on NQ will visibly spike a 1m candle. Learning to distinguish between <span class="highlight">organic price discovery</span> and <span class="highlight">absorption prints</span> is critical.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="theory-block">
+          <div class="theory-title">Trend Structure</div>
+          <div class="theory-text">
+            <p><strong>Uptrend:</strong> Series of Higher Highs (HH) and Higher Lows (HL). Each bullish pattern in an uptrend has higher conviction than the same pattern in a downtrend.</p>
+            <p><strong>Downtrend:</strong> Lower Lows (LL) and Lower Highs (LH). Bearish patterns confirm continuation.</p>
+            <p><strong>Ranging market:</strong> Oscillating HH/LH structure. Pattern reliability drops significantly. Fade patterns at range extremes; ignore continuation setups.</p>
+            <p>For scalping NQ on 1m/3m: Always anchor trend bias to the <span class="highlight">15m or 30m chart structure</span>. The 1m chart provides entry, the 15m chart provides direction.</p>
+          </div>
+        </div>
+
+        <div class="theory-block">
+          <div class="theory-title">Support & Resistance Dynamics</div>
+          <div class="theory-text">
+            <p><strong>Prior day high/low (PDH/PDL):</strong> Most watched levels on NQ/ES. Candlestick patterns at these levels carry 2–3x the reliability weight.</p>
+            <p><strong>VWAP bands:</strong> 1st, 2nd standard deviation bands act as dynamic S/R. Rejection candles at +/−2σ VWAP are among the most reliable intraday setups.</p>
+            <p><strong>Volume Profile POC:</strong> Point of Control = highest volume price. Price gravitation toward POC is persistent. Reversal candles at POC boundaries have high hit rates.</p>
+            <p><strong>Psychological levels:</strong> Round numbers (21,000, 21,500 on NQ) attract disproportionate order flow. Pin-bar / hammer formations at these levels are institutionally significant.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">Dow Theory Applied to Intraday Scalping</div>
+        <div class="theory-text">
+          <p>Charles Dow's core principles remain structurally valid in futures markets. Applied to intraday scalping:</p>
+        </div>
+        <table class="mtf-table" style="margin-top:12px;">
+          <thead>
+            <tr><th>Dow Principle</th><th>Scalping Application (NQ/ES)</th><th>Pattern Implication</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Markets discount everything</td><td>Pre-market gap reflects overnight institutional positioning. Gap fill or continuation decision made at RTH open</td><td>First 5m candle structure after gap predicts first hour bias</td></tr>
+            <tr><td>Trends have three phases</td><td>Accumulation → Markup → Distribution mirrors 1m chart structure within sessions</td><td>Engulfing patterns in early phase = accumulation; late phase = exhaustion</td></tr>
+            <tr><td>Volume confirms trend</td><td>High-volume bullish candles in uptrend = institutional participation. Low-volume continuation = suspect</td><td>Always cross-reference candle pattern with relative volume (&gt;1.5x avg = confirmed)</td></tr>
+            <tr><td>Indices must confirm</td><td>NQ bullish signal only valid if ES is also constructive (not diverging)</td><td>NQ/ES correlation breakdown = high risk environment, reduce position size</td></tr>
+            <tr><td>Trends persist until reversal</td><td>Don't fight trending structure with reversal candle patterns until confirmed structural break</td><td>Wait for 2+ reversal candles + volume spike + structure break before calling top/bottom</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════ MTF ═══════════════ -->
+    <div id="mtf" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub">Advanced</div>
+          <div class="section-title">Multi-Timeframe Analysis</div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">The Timeframe Hierarchy</div>
+        <div class="theory-text">
+          <p>Effective scalping requires operating within a <strong>top-down framework</strong>. Higher timeframe structure creates the context; lower timeframe patterns provide the trigger. Trading against the higher timeframe trend significantly degrades pattern reliability.</p>
+        </div>
+        <table class="mtf-table" style="margin-top:14px;">
+          <thead>
+            <tr><th>Timeframe</th><th>Role</th><th>Key Patterns</th><th>Candle Count to Analyze</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tf-badge tf-h">Daily</span></td>
+              <td>Macro bias, key S/R, PDH/PDL/POC</td>
+              <td>Engulfing, Evening/Morning Star, Key reversals</td>
+              <td>Last 10–20 candles</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge tf-h">1H</span></td>
+              <td>Session trend, major structure, VWAP anchoring</td>
+              <td>Hammer/Shooting Star at structure, Inside bars</td>
+              <td>Last 8–12 candles</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge tf-m">15M</span></td>
+              <td>Intraday trend confirmation, swing highs/lows</td>
+              <td>Engulfing patterns, Three soldiers/crows</td>
+              <td>Last 8–15 candles</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge tf-m">5M</span></td>
+              <td>Entry zone refinement, minor structure</td>
+              <td>Pin bars, Harami, Tweezer tops/bottoms</td>
+              <td>Last 10–20 candles</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge tf-s">3M</span></td>
+              <td>Precision entry, micro-structure, order flow reading</td>
+              <td>Engulfing, Doji, Momentum candles</td>
+              <td>Last 15–25 candles</td>
+            </tr>
+            <tr>
+              <td><span class="tf-badge tf-s">1M</span></td>
+              <td>Execution timing, stop placement, micro momentum</td>
+              <td>Single candle signals, absorption prints</td>
+              <td>Last 20–30 candles</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="theory-block">
+          <div class="theory-title">MTF Confluence Scoring</div>
+          <div class="theory-text">
+            <p>Assign a confluence score before every trade entry. Only take trades scoring <strong>6+/10</strong>.</p>
+          </div>
+          <ul class="checklist" style="margin-top:10px;">
+            <li class="ok"><span class="ck-icon">+2</span>Daily chart pattern or key level alignment</li>
+            <li class="ok"><span class="ck-icon">+2</span>1H trend direction matches signal direction</li>
+            <li class="ok"><span class="ck-icon">+2</span>15M pattern confirms trigger direction</li>
+            <li><span class="ck-icon">+1</span>Volume spike (&gt;1.5x 20-period avg) on signal candle</li>
+            <li><span class="ck-icon">+1</span>Pattern at VWAP, POC, or prior session level</li>
+            <li><span class="ck-icon">+1</span>NQ/ES correlation aligned (not diverging)</li>
+            <li class="warn"><span class="ck-icon">−2</span>Signal against 1H trend (counter-trend)</li>
+            <li class="warn"><span class="ck-icon">−1</span>Low relative volume on pattern candle</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <div class="theory-title">Session-Specific Pattern Reliability</div>
+          <table class="mtf-table">
+            <thead>
+              <tr><th>Session</th><th>Most Reliable</th><th>Avoid</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pre-market<br/><span style="font-size:10px;color:var(--text-dim)">04:00–09:30</span></td><td>Gap analysis, overnight range patterns</td><td>Reversal patterns (low vol, wide spread)</td></tr>
+              <tr><td>RTH Open<br/><span style="font-size:10px;color:var(--text-dim)">09:30–10:30</span></td><td>Engulfing, Momentum candles, Opening drive</td><td>Doji / indecision patterns</td></tr>
+              <tr><td>Mid-Morning<br/><span style="font-size:10px;color:var(--text-dim)">10:30–12:00</span></td><td>Pullback patterns, inside bars, flags</td><td>Breakout patterns (often fade)</td></tr>
+              <tr><td>Midday<br/><span style="font-size:10px;color:var(--text-dim)">12:00–14:00</span></td><td>Range fade, Doji reversals at extremes</td><td>Continuation patterns</td></tr>
+              <tr><td>Power Hour<br/><span style="font-size:10px;color:var(--text-dim)">15:00–16:00</span></td><td>All patterns (high vol, clean structure)</td><td>None — best session</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ VOLUME ═══════════════ -->
+    <div id="volume" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub">Advanced</div>
+          <div class="section-title">Volume & Order Flow</div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">Volume as Pattern Confirmation</div>
+        <div class="theory-text">
+          <p>Volume is the <strong>fuel that powers candlestick patterns</strong>. A textbook-perfect hammer with below-average volume has roughly the same predictive value as a coin flip. The same hammer with 2–3x average volume has documented reliability above 70% in NQ/ES liquid markets.</p>
+          <p><strong>Core principle:</strong> Volume tells you <em>who</em> is participating. High volume = institutional. Low volume = retail or algorithmic noise.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="theory-block">
+          <div class="theory-title">Volume Pattern Rules</div>
+          <ul class="checklist">
+            <li class="ok"><span class="ck-icon">▶</span><div><strong>Breakout candle:</strong> Must have &gt;1.5x 20-period volume avg. Below this = false breakout probability &gt;60%.</div></li>
+            <li class="ok"><span class="ck-icon">▶</span><div><strong>Reversal candle:</strong> Climax volume (sudden 2–5x spike) at support/resistance = institutional absorption. High probability reversal.</div></li>
+            <li><span class="ck-icon">▶</span><div><strong>Continuation candle:</strong> Moderate volume (&gt;avg but not climactic) on pullback candles indicates healthy trend. Declining volume on pullback = stronger signal.</div></li>
+            <li class="warn"><span class="ck-icon">⚠</span><div><strong>High vol red candle in uptrend:</strong> Distribution signal. Watch for follow-through. If next candle doesn't recover, trend is weakening.</div></li>
+            <li class="warn"><span class="ck-icon">⚠</span><div><strong>Divergence:</strong> Price making new highs on declining volume = institutional distribution. Bearish regardless of candle pattern.</div></li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <div class="theory-title">Delta & Footprint Context</div>
+          <div class="theory-text">
+            <p><strong>Delta</strong> = buy volume − sell volume per candle. Positive delta = more aggressive buying. Negative = more aggressive selling.</p>
+            <p><strong>Delta divergence:</strong> Most powerful signal in order flow. Price closes higher but delta is negative = hidden selling, bearish. Price closes lower but delta positive = hidden buying, bullish.</p>
+            <p><strong>Absorption patterns:</strong> When a large cluster of sell orders at a price level gets absorbed without price dropping significantly — the candle will form a long lower wick with high volume. This is a high-conviction institutional buy signal.</p>
+            <p><strong>For NQ/ES:</strong> Use CME Group's Bookmap or Sierra Chart footprint charts to see bid/ask absorption. A hammer candle + large bid absorption at key level = tier-1 long setup.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">VWAP Confluence with Candle Patterns</div>
+        <div class="theory-text">
+          <p>VWAP (Volume Weighted Average Price) is the single most watched intraday level by institutional traders. Candlestick patterns gain significant reliability when they form at VWAP bands:</p>
+        </div>
+        <table class="mtf-table" style="margin-top:12px;">
+          <thead>
+            <tr><th>VWAP Zone</th><th>Bull Signal</th><th>Bear Signal</th><th>Target</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>−2σ VWAP</td><td>Hammer, Bullish Engulfing, Morning Star</td><td>Very rare (oversold)</td><td>VWAP reclaim → +1σ</td></tr>
+            <tr><td>−1σ VWAP</td><td>Pin bar, Tweezer bottom, Inside bar breakout</td><td>Bearish continuation candle</td><td>VWAP retest or bounce to −0.5σ</td></tr>
+            <tr><td>VWAP (0σ)</td><td>Bullish engulfing reclaim from below</td><td>Bearish engulfing rejection from above</td><td>+/−1σ depending on direction</td></tr>
+            <tr><td>+1σ VWAP</td><td>Continuation doji + break</td><td>Shooting Star, Tweezer top</td><td>VWAP retest or +2σ extension</td></tr>
+            <tr><td>+2σ VWAP</td><td>Very rare (overbought)</td><td>Shooting Star, Bearish Engulfing, Evening Star</td><td>+1σ → VWAP reclaim</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════ BULL SINGLE ═══════════════ -->
+    <div id="bull-single" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub">Bullish Patterns</div>
+          <div class="section-title">Single Candle — Bullish</div>
+        </div>
+      </div>
+      <div class="pattern-grid">
+
+        <!-- Hammer -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Hammer</div>
+            <span class="card-type type-bull">BULLISH REVERSAL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="100" height="130" viewBox="0 0 100 130">
+                <line x1="50" y1="10" x2="50" y2="30" stroke="#7a90a8" stroke-width="1.5"/>
+                <rect x="30" y="30" width="40" height="25" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="50" y1="55" x2="50" y2="115" stroke="#00e676" stroke-width="1.5"/>
+                <text x="50" y="128" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">HAMMER</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Forms after a downtrend. Small body at the top of the range with a long lower wick (≥2× body length) and small/no upper wick. Signals buyers absorbed all selling and rejected lower prices.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Body Position</span><span class="info-val bull">Upper 1/3</span></div>
+                <div class="info-item"><span class="info-label">Lower Wick</span><span class="info-val">≥ 2× body</span></div>
+                <div class="info-item"><span class="info-label">Upper Wick</span><span class="info-val">None or tiny</span></div>
+                <div class="info-item"><span class="info-label">Volume</span><span class="info-val bull">&gt;1.5× avg</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Highest reliability at daily/weekly support, PDL, or −2σ VWAP on NQ/ES</li>
+                  <li>Confirmation: Next candle must close above hammer body — never enter on the hammer itself on 1m/3m charts</li>
+                  <li>Footprint: Look for large bid absorption at the wick low — confirms institutional buying</li>
+                  <li>Stop: 1–2 ticks below the hammer low. Target: prior swing high or VWAP (R:R &gt;2:1 required)</li>
+                  <li>False signal flags: Hammer forming in downtrend with no volume spike = likely short continuation</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:72%"></div></div>
+                <span class="rel-pct high">72%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inverted Hammer -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Inverted Hammer</div>
+            <span class="card-type type-bull">BULLISH REVERSAL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="100" height="130" viewBox="0 0 100 130">
+                <line x1="50" y1="10" x2="50" y2="70" stroke="#00e676" stroke-width="1.5"/>
+                <rect x="30" y="70" width="40" height="25" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="50" y1="95" x2="50" y2="105" stroke="#7a90a8" stroke-width="1.5"/>
+                <text x="50" y="120" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">INV HAMMER</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Small body at the bottom of range with long upper wick. Buyers attempted to push higher but were initially rejected. Still bullish because sellers couldn't sustain the push — needs strong next-candle confirmation.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Body Position</span><span class="info-val bull">Lower 1/3</span></div>
+                <div class="info-item"><span class="info-label">Upper Wick</span><span class="info-val">≥ 2× body</span></div>
+                <div class="info-item"><span class="info-label">Confirm Need</span><span class="info-val bull">CRITICAL</span></div>
+                <div class="info-item"><span class="info-label">Context</span><span class="info-val">Post-downtrend</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Weaker than hammer — requires bullish confirmation candle before entry</li>
+                  <li>Best when followed by a gap-up open or strong bullish engulfing on next candle</li>
+                  <li>NQ context: Inverted hammer at prior day low with TICK index turning from −600 to positive = high probability long</li>
+                  <li>Often precedes short-covering rallies — volume profile typically shows trapped sellers</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill med" style="width:58%"></div></div>
+                <span class="rel-pct med">58%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bullish Marubozu -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Bullish Marubozu</div>
+            <span class="card-type type-bull">BULLISH MOMENTUM</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="100" height="130" viewBox="0 0 100 130">
+                <rect x="30" y="15" width="40" height="95" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <text x="50" y="122" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">MARUBOZU</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Full-body candle with no upper or lower wicks. Open = Low, Close = High. Represents absolute buyer control for the entire session. The purest momentum signal in candlestick analysis.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Wicks</span><span class="info-val bull">None</span></div>
+                <div class="info-item"><span class="info-label">Body %</span><span class="info-val bull">~100%</span></div>
+                <div class="info-item"><span class="info-label">Signal Type</span><span class="info-val">Momentum</span></div>
+                <div class="info-item"><span class="info-label">Volume</span><span class="info-val bull">Critical</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>On NQ 1m chart during RTH open: Marubozu in direction of gap = strong continuation signal. Ride with trailing stop</li>
+                  <li>Volume must confirm — a low-volume marubozu is a thin-market artifact, not a signal</li>
+                  <li>Large marubozus on 5m/15m charts mark institutional participation — becomes key support on next pullback</li>
+                  <li>Entry: Wait for first pullback candle that doesn't break the marubozu body. Enter on reclaim</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:78%"></div></div>
+                <span class="rel-pct high">78%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dragonfly Doji -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Dragonfly Doji</div>
+            <span class="card-type type-bull">BULLISH REVERSAL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="100" height="130" viewBox="0 0 100 130">
+                <line x1="50" y1="30" x2="50" y2="35" stroke="#7a90a8" stroke-width="1"/>
+                <line x1="30" y1="35" x2="70" y2="35" stroke="#00e676" stroke-width="2"/>
+                <line x1="50" y1="35" x2="50" y2="105" stroke="#00e676" stroke-width="1.5"/>
+                <text x="50" y="120" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">DRAGONFLY</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Open, high, and close are all at or near the same level with a long lower wick. Sellers drove price down, buyers fully recovered all losses. Extremely bullish when found at key support levels.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Open≈Close≈High</span><span class="info-val bull">Yes</span></div>
+                <div class="info-item"><span class="info-label">Lower Wick</span><span class="info-val">Very long</span></div>
+                <div class="info-item"><span class="info-label">Key Level Req.</span><span class="info-val bull">CRITICAL</span></div>
+                <div class="info-item"><span class="info-label">Context</span><span class="info-val">After decline</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Near-perfect pattern when formed at daily support, PDL, or Volume POC on NQ/ES</li>
+                  <li>Order flow: Dragonfly doji = complete absorption of all sell-side aggression at the wick low</li>
+                  <li>Footprint chart shows massive positive delta at the low = trapped shorts</li>
+                  <li>Entry above the doji open/close level. Stop below wick low. Target: 2× wick length minimum</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:74%"></div></div>
+                <span class="rel-pct high">74%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════ BULL CONTINUATION ═══════════════ -->
+    <div id="bull-continuation" class="section">
+      <div class="section-header">
+        <div><div class="section-sub">Bullish Patterns</div><div class="section-title">Continuation — Bullish</div></div>
+      </div>
+      <div class="pattern-grid">
+        <div class="pattern-card bull">
+          <div class="card-header"><div class="card-name">Rising Three Methods</div><span class="card-type type-bull">BULL CONTINUATION</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="140" height="130" viewBox="0 0 140 130">
+                <rect x="5" y="20" width="22" height="55" fill="rgba(0,230,118,0.25)" stroke="#00e676" stroke-width="1.5"/>
+                <rect x="33" y="40" width="16" height="22" fill="rgba(255,61,90,0.15)" stroke="#ff3d5a" stroke-width="1"/>
+                <rect x="55" y="48" width="16" height="20" fill="rgba(255,61,90,0.15)" stroke="#ff3d5a" stroke-width="1"/>
+                <rect x="77" y="44" width="16" height="22" fill="rgba(255,61,90,0.15)" stroke="#ff3d5a" stroke-width="1"/>
+                <rect x="100" y="8" width="22" height="60" fill="rgba(0,230,118,0.3)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="111" y1="2" x2="111" y2="8" stroke="#00e676" stroke-width="1.2"/>
+                <text x="70" y="115" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">RISING 3 METHODS</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">A large bullish candle, followed by 2–4 small bearish candles contained within the first candle's range (consolidation), then a final large bullish candle that closes above the first. Classic continuation pattern after a pause.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Structure</span><span class="info-val">Bull / Bears / Bull</span></div>
+                <div class="info-item"><span class="info-label">Bears Contained</span><span class="info-val bull">Within C1 range</span></div>
+                <div class="info-item"><span class="info-label">Final Close</span><span class="info-val bull">&gt; C1 high</span></div>
+                <div class="info-item"><span class="info-label">Volume</span><span class="info-val">Low then spike</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>The three small bearish candles = healthy consolidation, not distribution. Volume should dry up during middle candles</li>
+                  <li>This pattern mirrors a bull flag structure — same mechanics, different visual encoding</li>
+                  <li>Entry: On break of C1 high or close of final bullish candle. Stop: Below C1 low</li>
+                  <li>High-probability on NQ 5m/15m charts during trending morning sessions</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:76%"></div></div>
+                <span class="rel-pct high">76%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card bull">
+          <div class="card-header"><div class="card-name">Bullish Harami</div><span class="card-type type-bull">BULL REVERSAL / PAUSE</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="110" height="130" viewBox="0 0 110 130">
+                <rect x="12" y="15" width="34" height="80" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="29" y1="8" x2="29" y2="15" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="29" y1="95" x2="29" y2="104" stroke="#ff3d5a" stroke-width="1.2"/>
+                <rect x="62" y="42" width="28" height="36" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <text x="55" y="120" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">HARAMI</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Small bullish candle completely inside the prior large bearish candle's body. "Harami" means pregnant in Japanese. The indecision of the inside candle signals the downtrend is losing momentum.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">C2 contained</span><span class="info-val bull">Within C1 body</span></div>
+                <div class="info-item"><span class="info-label">C2 size</span><span class="info-val">&lt;30% of C1</span></div>
+                <div class="info-item"><span class="info-label">Strength</span><span class="info-val">Moderate</span></div>
+                <div class="info-item"><span class="info-label">Confirm Need</span><span class="info-val bull">Yes</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Harami signals pause, not guaranteed reversal. Confirmation from next candle essential</li>
+                  <li>Harami Cross (C2 is a doji) = Harami Cross — highest probability variant</li>
+                  <li>NQ application: Harami on 5m at support after 3+ consecutive red candles = watch for entry on C3 break above C2 high</li>
+                  <li>Volume on C2 should be significantly lower than C1 — confirms drying up of selling pressure</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill med" style="width:60%"></div></div>
+                <span class="rel-pct med">60%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ BULL MULTI ═══════════════ -->
+    <div id="bull-multi" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub">Bullish Patterns</div>
+          <div class="section-title">Multi-Candle — Bullish</div>
+        </div>
+      </div>
+      <div class="pattern-grid">
+
+        <!-- Bullish Engulfing -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Bullish Engulfing</div>
+            <span class="card-type type-bull">BULLISH REVERSAL ★</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="110" height="130" viewBox="0 0 110 130">
+                <line x1="35" y1="30" x2="35" y2="38" stroke="#ff3d5a" stroke-width="1.2"/>
+                <rect x="20" y="38" width="30" height="40" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="35" y1="78" x2="35" y2="90" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="75" y1="18" x2="75" y2="28" stroke="#00e676" stroke-width="1.2"/>
+                <rect x="58" y="28" width="34" height="72" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="75" y1="100" x2="75" y2="112" stroke="#00e676" stroke-width="1.2"/>
+                <text x="55" y="126" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">ENGULFING</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">A large bullish candle whose body completely engulfs the prior bearish candle's body. Represents a complete shift in sentiment — buyers overwhelmed sellers in a single session. One of the most reliable reversal patterns.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">2</span></div>
+                <div class="info-item"><span class="info-label">Engulf Depth</span><span class="info-val bull">Full body</span></div>
+                <div class="info-item"><span class="info-label">Volume Ratio</span><span class="info-val bull">&gt;2× prior</span></div>
+                <div class="info-item"><span class="info-label">Trend Context</span><span class="info-val">Post-decline</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>The stronger the engulf (engulfs 2+ prior candles), the higher the probability of follow-through</li>
+                  <li>NQ scalp setup: Bullish engulfing on 3m at −1σ VWAP during RTH with TICK &gt;0 = A+ setup</li>
+                  <li>Delta on engulfing candle must be positive and ideally &gt;2× prior candle's delta magnitude</li>
+                  <li>Entry: Buy close of engulfing candle or retest of 50% of engulfing body. Stop: 2 ticks below engulfing low</li>
+                  <li>Beware: Engulfing after extended downtrend on low volume = dead-cat bounce, not reversal</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:78%"></div></div>
+                <span class="rel-pct high">78%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Morning Star -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Morning Star</div>
+            <span class="card-type type-bull">BULLISH REVERSAL ★★</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="130" height="130" viewBox="0 0 130 130">
+                <rect x="10" y="20" width="28" height="50" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="24" y1="14" x2="24" y2="20" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="24" y1="70" x2="24" y2="80" stroke="#ff3d5a" stroke-width="1.2"/>
+                <rect x="50" y="75" width="22" height="14" fill="rgba(240,192,64,0.2)" stroke="#f0c040" stroke-width="1.5"/>
+                <line x1="61" y1="68" x2="61" y2="75" stroke="#f0c040" stroke-width="1.2"/>
+                <line x1="61" y1="89" x2="61" y2="98" stroke="#f0c040" stroke-width="1.2"/>
+                <rect x="88" y="30" width="28" height="52" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="102" y1="20" x2="102" y2="30" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="102" y1="82" x2="102" y2="92" stroke="#00e676" stroke-width="1.2"/>
+                <text x="65" y="115" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">MORNING STAR</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Three-candle pattern: large bearish candle, small-bodied star (gap down ideally), then large bullish candle closing above 50% of the first candle's body. One of the strongest reversal formations in all of candlestick analysis.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">3</span></div>
+                <div class="info-item"><span class="info-label">Star Gap</span><span class="info-val bull">Preferred</span></div>
+                <div class="info-item"><span class="info-label">C3 Penetration</span><span class="info-val bull">&gt;50% of C1</span></div>
+                <div class="info-item"><span class="info-label">Timeframe</span><span class="info-val">15m+ best</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Best on 15m/1H timeframes at weekly support or VWAP reclaim zones</li>
+                  <li>For scalping: Morning star on 3m/5m with volume increasing on C3 = immediate long signal</li>
+                  <li>C3 volume should exceed C1 volume — confirms shift in order flow aggression</li>
+                  <li>Stop: Below C2 low (the star low). Target: Measure the C1 body length, project from C3 close</li>
+                  <li>Doji star variant (middle candle is doji) = Morning Doji Star — even higher reliability</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:82%"></div></div>
+                <span class="rel-pct high">82%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Piercing Line -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Piercing Line</div>
+            <span class="card-type type-bull">BULLISH REVERSAL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="110" height="130" viewBox="0 0 110 130">
+                <rect x="12" y="20" width="32" height="70" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="28" y1="12" x2="28" y2="20" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="28" y1="90" x2="28" y2="100" stroke="#ff3d5a" stroke-width="1.2"/>
+                <rect x="62" y="48" width="32" height="58" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="78" y1="38" x2="78" y2="48" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="78" y1="106" x2="78" y2="114" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="10" y1="55" x2="50" y2="55" stroke="#3a5060" stroke-dasharray="3,2" stroke-width="1"/>
+                <text x="55" y="128" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">PIERCING</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Two-candle pattern: bearish candle followed by a bullish candle that opens below the prior close but closes above the 50% midpoint of the first candle's body. A partial-engulfing bullish reversal.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">2</span></div>
+                <div class="info-item"><span class="info-label">Min Penetration</span><span class="info-val bull">&gt;50% C1</span></div>
+                <div class="info-item"><span class="info-label">Opens Below</span><span class="info-val bull">C1 close</span></div>
+                <div class="info-item"><span class="info-label">Reliability</span><span class="info-val">Moderate</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Less reliable than engulfing — requires 50%+ penetration to qualify; 60%+ preferred</li>
+                  <li>Strongest when gap-down open on C2 fills completely and turns positive</li>
+                  <li>NQ application: Piercing line at PDL or prior day's RTH low = valid long setup with tight stop</li>
+                  <li>If C2 closes only slightly above 50%, treat as weaker signal — wait for additional confirmation</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill med" style="width:64%"></div></div>
+                <span class="rel-pct med">64%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three White Soldiers -->
+        <div class="pattern-card bull">
+          <div class="card-header">
+            <div class="card-name">Three White Soldiers</div>
+            <span class="card-type type-bull">BULLISH CONTINUATION ★★</span>
+          </div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="120" height="130" viewBox="0 0 120 130">
+                <rect x="8" y="70" width="28" height="42" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <rect x="44" y="48" width="28" height="48" fill="rgba(0,230,118,0.25)" stroke="#00e676" stroke-width="1.5"/>
+                <rect x="80" y="18" width="28" height="54" fill="rgba(0,230,118,0.3)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="22" y1="64" x2="22" y2="70" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="58" y1="40" x2="58" y2="48" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="94" y1="12" x2="94" y2="18" stroke="#00e676" stroke-width="1.2"/>
+                <text x="60" y="122" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">3 SOLDIERS</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Three consecutive large bullish candles, each opening within the prior body and closing near its high. Represents sustained, progressive buying pressure over three sessions. Highly reliable in trending conditions.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">3</span></div>
+                <div class="info-item"><span class="info-label">Each Opens</span><span class="info-val">Within prior body</span></div>
+                <div class="info-item"><span class="info-label">Upper Wicks</span><span class="info-val">Small/none</span></div>
+                <div class="info-item"><span class="info-label">Pattern Type</span><span class="info-val bull">Continuation</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Context matters critically — at base of uptrend reversal = powerful. After extended rally = exhaustion risk</li>
+                  <li>Volume should step up across all three candles: Vol3 &gt; Vol2 &gt; Vol1 = ideal</li>
+                  <li>NQ: Three soldiers pattern on 15m after consolidation at VWAP = trending day signal, hold for multiple targets</li>
+                  <li>Beware "advance block" — if C3 has shorter body + larger upper wick, buyers are tiring. Take partial profits</li>
+                  <li>Counter-trade: Extended 3WS after multi-day rally = prime short setup on exhaustion candle</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:80%"></div></div>
+                <span class="rel-pct high">80%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════ BEAR SINGLE ═══════════════ -->
+    <div id="bear-single" class="section">
+      <div class="section-header">
+        <div><div class="section-sub">Bearish Patterns</div><div class="section-title">Single Candle — Bearish</div></div>
+      </div>
+      <div class="pattern-grid">
+
+        <div class="pattern-card bear">
+          <div class="card-header"><div class="card-name">Shooting Star</div><span class="card-type type-bear">BEARISH REVERSAL</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="100" height="130" viewBox="0 0 100 130">
+                <line x1="50" y1="10" x2="50" y2="70" stroke="#ff3d5a" stroke-width="1.5"/>
+                <rect x="30" y="70" width="40" height="26" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="50" y1="96" x2="50" y2="104" stroke="#7a90a8" stroke-width="1"/>
+                <text x="50" y="118" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">SHOOT STAR</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Small body at the bottom of the range with a long upper wick (≥2× body) and minimal lower wick. Forms at the top of an uptrend. Buyers pushed price sharply higher then sellers overwhelmed and drove price back down — bearish rejection.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Body Position</span><span class="info-val bear">Lower 1/3</span></div>
+                <div class="info-item"><span class="info-label">Upper Wick</span><span class="info-val">≥ 2× body</span></div>
+                <div class="info-item"><span class="info-label">Context</span><span class="info-val">Post-uptrend</span></div>
+                <div class="info-item"><span class="info-label">Volume</span><span class="info-val bear">&gt;1.5× avg</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Mirror of the hammer — all hammer rules apply in reverse. Most powerful at resistance, +2σ VWAP, PDH</li>
+                  <li>Footprint: Upper wick shows ask absorption — large sellers at the wick high absorbed all buy aggression</li>
+                  <li>NQ: Shooting star at prior ATH or psychological level (21,500, 22,000) with declining TICK = top-tier short</li>
+                  <li>Stop: 2 ticks above shooting star high. Target: 50% of the prior up-leg minimum</li>
+                  <li>Gravestone Doji (open=close=low) is the extreme variant — strongest bear signal</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:73%"></div></div>
+                <span class="rel-pct high">73%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card bear">
+          <div class="card-header"><div class="card-name">Bearish Marubozu</div><span class="card-type type-bear">BEARISH MOMENTUM</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="100" height="130" viewBox="0 0 100 130">
+                <rect x="30" y="15" width="40" height="95" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <text x="50" y="122" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">MARUBOZU</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Full bearish body, no wicks. Open = High, Close = Low. Sellers controlled the entire session from open to close with zero pushback from buyers. Most extreme bearish momentum signal available in single-candle analysis.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Wicks</span><span class="info-val bear">None</span></div>
+                <div class="info-item"><span class="info-label">Open = High</span><span class="info-val bear">Yes</span></div>
+                <div class="info-item"><span class="info-label">Close = Low</span><span class="info-val bear">Yes</span></div>
+                <div class="info-item"><span class="info-label">Volume</span><span class="info-val bear">Critical</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>High-volume bearish marubozu = distribution candle, marks new resistance on the next rally</li>
+                  <li>NQ: Bearish marubozu after gap-up failure on 5m = strong short continuation, target gap fill</li>
+                  <li>Low-volume marubozu in thin markets (pre-market, lunch) = ignore; algorithmic noise</li>
+                  <li>Entry on first bullish pullback that fails to close above the marubozu body midpoint</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:77%"></div></div>
+                <span class="rel-pct high">77%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════ BEAR MULTI ═══════════════ -->
+    <div id="bear-multi" class="section">
+      <div class="section-header">
+        <div><div class="section-sub">Bearish Patterns</div><div class="section-title">Multi-Candle — Bearish</div></div>
+      </div>
+      <div class="pattern-grid">
+
+        <div class="pattern-card bear">
+          <div class="card-header"><div class="card-name">Bearish Engulfing</div><span class="card-type type-bear">BEARISH REVERSAL ★</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="110" height="130" viewBox="0 0 110 130">
+                <rect x="12" y="30" width="30" height="48" fill="rgba(0,230,118,0.15)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="27" y1="22" x2="27" y2="30" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="27" y1="78" x2="27" y2="88" stroke="#00e676" stroke-width="1.2"/>
+                <rect x="56" y="18" width="34" height="76" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="73" y1="10" x2="73" y2="18" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="73" y1="94" x2="73" y2="106" stroke="#ff3d5a" stroke-width="1.2"/>
+                <text x="55" y="120" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">BEAR ENGULF</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">A large bearish candle completely engulfs the prior bullish candle. Sellers overwhelmed buyers in a single session after an uptrend. The larger the engulf, the stronger the signal. Mirror of bullish engulfing.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">2</span></div>
+                <div class="info-item"><span class="info-label">Engulf Depth</span><span class="info-val bear">Full body</span></div>
+                <div class="info-item"><span class="info-label">Context</span><span class="info-val">Post-rally</span></div>
+                <div class="info-item"><span class="info-label">Volume</span><span class="info-val bear">&gt;2× prior</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Most powerful at: PDH, weekly resistance, +2σ VWAP, psychological levels on NQ/ES</li>
+                  <li>Delta on engulfing candle should be strongly negative (&gt;2× prior candle magnitude)</li>
+                  <li>NQ short setup: Bearish engulfing on 3m/5m at VWAP rejection with TICK turning negative = execute</li>
+                  <li>Engulfs 2+ prior candles = "wipeout" pattern — extremely high conviction short signal</li>
+                  <li>Entry: Sell close of engulfing candle. Stop: 2 ticks above engulfing high. Target: prior support level</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:78%"></div></div>
+                <span class="rel-pct high">78%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card bear">
+          <div class="card-header"><div class="card-name">Evening Star</div><span class="card-type type-bear">BEARISH REVERSAL ★★</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="130" height="130" viewBox="0 0 130 130">
+                <rect x="8" y="38" width="28" height="54" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="22" y1="28" x2="22" y2="38" stroke="#00e676" stroke-width="1.2"/>
+                <rect x="50" y="18" width="22" height="14" fill="rgba(240,192,64,0.2)" stroke="#f0c040" stroke-width="1.5"/>
+                <line x1="61" y1="10" x2="61" y2="18" stroke="#f0c040" stroke-width="1.2"/>
+                <line x1="61" y1="32" x2="61" y2="40" stroke="#f0c040" stroke-width="1.2"/>
+                <rect x="88" y="42" width="28" height="56" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="102" y1="34" x2="102" y2="42" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="102" y1="98" x2="102" y2="108" stroke="#ff3d5a" stroke-width="1.2"/>
+                <text x="65" y="122" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">EVENING STAR</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Three candles: large bullish, small-bodied star (gap up preferred), then large bearish candle closing below 50% of the first candle's body. The bearish counterpart to the Morning Star. One of the most reliable top reversal patterns.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">3</span></div>
+                <div class="info-item"><span class="info-label">Star Gap</span><span class="info-val bear">Preferred</span></div>
+                <div class="info-item"><span class="info-label">C3 Penetration</span><span class="info-val bear">&gt;50% of C1</span></div>
+                <div class="info-item"><span class="info-label">Timeframe</span><span class="info-val">15m+ best</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>All Morning Star rules apply in reverse</li>
+                  <li>Volume should increase on C3 (confirms new sell-side aggression dominating)</li>
+                  <li>Evening Doji Star variant (doji in middle) = higher reliability; gap isolation confirms indecision peak</li>
+                  <li>NQ: Evening star on hourly chart at prior ATH or VPOC resistance = high-conviction multi-hour short</li>
+                  <li>C3 should ideally gap down from the star — futures rarely gap but gap on 5m→15m candle transitions qualifies</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:82%"></div></div>
+                <span class="rel-pct high">82%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card bear">
+          <div class="card-header"><div class="card-name">Three Black Crows</div><span class="card-type type-bear">BEARISH CONTINUATION ★★</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="120" height="130" viewBox="0 0 120 130">
+                <rect x="8" y="15" width="28" height="52" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <rect x="44" y="40" width="28" height="52" fill="rgba(255,61,90,0.25)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <rect x="80" y="62" width="28" height="52" fill="rgba(255,61,90,0.3)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="22" y1="9" x2="22" y2="15" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="58" y1="34" x2="58" y2="40" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="94" y1="56" x2="94" y2="62" stroke="#ff3d5a" stroke-width="1.2"/>
+                <text x="60" y="122" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">3 BLACK CROWS</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Three consecutive large bearish candles, each opening within the prior body and closing near its low with minimal lower wicks. Mirrors Three White Soldiers. Represents sustained, progressive selling over three sessions.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">3</span></div>
+                <div class="info-item"><span class="info-label">Each Opens</span><span class="info-val">Within prior body</span></div>
+                <div class="info-item"><span class="info-label">Lower Wicks</span><span class="info-val">Small/none</span></div>
+                <div class="info-item"><span class="info-label">Pattern Type</span><span class="info-val bear">Continuation</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Volume stepping up across all three candles = institutional distribution, not retail panic</li>
+                  <li>After extended downtrend: 3BC = capitulation exhaustion, watch for reversal. After top: 3BC = distribution</li>
+                  <li>"Three line strike" counter-pattern: A single large bull candle that engulfs all three crows = violent short squeeze, exit short immediately</li>
+                  <li>NQ application: 3BC on 15m during power hour with TICK &lt;−800 = stay short, add on confirmation</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:79%"></div></div>
+                <span class="rel-pct high">79%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════ BEAR CONTINUATION ═══════════════ -->
+    <div id="bear-continuation" class="section">
+      <div class="section-header"><div><div class="section-sub">Bearish Patterns</div><div class="section-title">Continuation — Bearish</div></div></div>
+      <div class="pattern-grid">
+        <div class="pattern-card bear">
+          <div class="card-header"><div class="card-name">Falling Three Methods</div><span class="card-type type-bear">BEAR CONTINUATION</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="140" height="130" viewBox="0 0 140 130">
+                <rect x="5" y="20" width="22" height="52" fill="rgba(255,61,90,0.25)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <rect x="33" y="38" width="16" height="18" fill="rgba(0,230,118,0.15)" stroke="#00e676" stroke-width="1"/>
+                <rect x="55" y="44" width="16" height="16" fill="rgba(0,230,118,0.15)" stroke="#00e676" stroke-width="1"/>
+                <rect x="77" y="40" width="16" height="18" fill="rgba(0,230,118,0.15)" stroke="#00e676" stroke-width="1"/>
+                <rect x="100" y="42" width="22" height="60" fill="rgba(255,61,90,0.3)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <text x="70" y="115" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">FALLING 3 METHODS</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Large bearish candle, followed by 2–4 small bullish candles contained within the first candle's range (dead-cat bounce / weak retracement), then another large bearish candle closing below the first. Confirms downtrend continuation.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Structure</span><span class="info-val">Bear / Bulls / Bear</span></div>
+                <div class="info-item"><span class="info-label">Bulls Contained</span><span class="info-val bear">Within C1 range</span></div>
+                <div class="info-item"><span class="info-label">Final Close</span><span class="info-val bear">&lt; C1 low</span></div>
+                <div class="info-item"><span class="info-label">Volume</span><span class="info-val">High, low, high</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>The bullish middle candles are the trap — retail sees a bounce and goes long, then gets stopped out</li>
+                  <li>Volume profile: Declining volume on the 3 bull candles = sellers resting, not buyers winning</li>
+                  <li>Short entry: On close of final bearish candle. Stop: Above the highest middle candle high</li>
+                  <li>NQ: This pattern on 5m after VWAP rejection = prime short continuation with gap fill target</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:75%"></div></div>
+                <span class="rel-pct high">75%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card bear">
+          <div class="card-header"><div class="card-name">Dark Cloud Cover</div><span class="card-type type-bear">BEARISH REVERSAL</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="110" height="130" viewBox="0 0 110 130">
+                <rect x="12" y="30" width="32" height="62" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="28" y1="22" x2="28" y2="30" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="28" y1="92" x2="28" y2="102" stroke="#00e676" stroke-width="1.2"/>
+                <rect x="60" y="18" width="32" height="60" fill="rgba(255,61,90,0.2)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="76" y1="10" x2="76" y2="18" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="76" y1="78" x2="76" y2="90" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="8" y1="61" x2="50" y2="61" stroke="#3a5060" stroke-dasharray="3,2" stroke-width="1"/>
+                <text x="55" y="115" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">DARK CLOUD</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Two-candle bearish reversal: bullish candle followed by a bearish candle that opens above the prior close but closes below the 50% midpoint of the prior bullish candle. The bearish mirror of the Piercing Line.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Candles</span><span class="info-val">2</span></div>
+                <div class="info-item"><span class="info-label">Min Penetration</span><span class="info-val bear">&gt;50% C1</span></div>
+                <div class="info-item"><span class="info-label">Opens Above</span><span class="info-val bear">C1 close</span></div>
+                <div class="info-item"><span class="info-label">Context</span><span class="info-val">Post-rally</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Best signal: Opens at new high then reverses completely — institutional fade at resistance</li>
+                  <li>60%+ penetration provides higher confidence than the minimum 50%</li>
+                  <li>NQ: Dark cloud cover at pre-market high during RTH session = opening drive fade setup</li>
+                  <li>Entry: Short on close of C2. Stop: Above C2 open (the false high). Target: C1 open</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill med" style="width:65%"></div></div>
+                <span class="rel-pct med">65%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ NEUTRAL ═══════════════ -->
+    <div id="neutral" class="section">
+      <div class="section-header"><div><div class="section-sub">Neutral / Indecision</div><div class="section-title">Indecision Patterns</div></div></div>
+      <div class="pattern-grid">
+
+        <div class="pattern-card neutral">
+          <div class="card-header"><div class="card-name">Doji</div><span class="card-type type-neutral">INDECISION</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="100" height="130" viewBox="0 0 100 130">
+                <line x1="50" y1="15" x2="50" y2="58" stroke="#f0c040" stroke-width="1.5"/>
+                <line x1="28" y1="60" x2="72" y2="60" stroke="#f0c040" stroke-width="2.5"/>
+                <line x1="50" y1="62" x2="50" y2="105" stroke="#f0c040" stroke-width="1.5"/>
+                <text x="50" y="120" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">DOJI</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Open ≈ Close. Neither buyers nor sellers won the session. A doji in isolation means nothing — its significance is entirely determined by context: where it forms and what comes after. The market is at a decision point.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Open ≈ Close</span><span class="info-val neutral">Yes</span></div>
+                <div class="info-item"><span class="info-label">Body Size</span><span class="info-val">&lt; 5% range</span></div>
+                <div class="info-item"><span class="info-label">Meaning</span><span class="info-val">Context-dependent</span></div>
+                <div class="info-item"><span class="info-label">Confirm Need</span><span class="info-val">Always</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>Doji at support after downtrend = potential reversal. Doji at resistance after uptrend = potential reversal. Doji mid-range = noise</li>
+                  <li>Long-legged doji: Very long wicks both directions = extreme indecision, volatility about to expand</li>
+                  <li>NQ: Doji forming at VWAP during sideways chop = range continuation. Doji at VWAP in directional trend = pause before continuation</li>
+                  <li>Series of dojis = compression / consolidation. Breakout from compression carries high momentum</li>
+                  <li>Volume on doji: High volume doji at extreme = key reversal; low volume doji = simply quiet market</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill med" style="width:50%"></div></div>
+                <span class="rel-pct med">50% standalone</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card neutral">
+          <div class="card-header"><div class="card-name">Inside Bar / NR4 / NR7</div><span class="card-type type-neutral">COMPRESSION</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="110" height="130" viewBox="0 0 110 130">
+                <line x1="28" y1="12" x2="28" y2="22" stroke="#7a90a8" stroke-width="1.2"/>
+                <rect x="12" y="22" width="32" height="72" fill="rgba(240,192,64,0.1)" stroke="#7a90a8" stroke-width="1.5"/>
+                <line x1="28" y1="94" x2="28" y2="106" stroke="#7a90a8" stroke-width="1.2"/>
+                <rect x="64" y="40" width="28" height="36" fill="rgba(240,192,64,0.2)" stroke="#f0c040" stroke-width="1.5"/>
+                <text x="55" y="120" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">INSIDE BAR</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">A candle whose high and low are both within the prior candle's high-low range. Represents compression and indecision. NR4 = narrowest range of last 4 bars. NR7 = narrowest range of last 7 bars. Breakout direction determines the trade.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">High &lt; Prior High</span><span class="info-val neutral">Yes</span></div>
+                <div class="info-item"><span class="info-label">Low &gt; Prior Low</span><span class="info-val neutral">Yes</span></div>
+                <div class="info-item"><span class="info-label">NR7 Breakout</span><span class="info-val">High momentum</span></div>
+                <div class="info-item"><span class="info-label">Direction</span><span class="info-val">Breakout-decided</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>NR7 breakout = volatility expansion signal, one of the highest R:R setups in futures scalping</li>
+                  <li>Fade inside bar breakouts during low-volume midday. Trade them aggressively during RTH open and power hour</li>
+                  <li>NQ: Inside bar at VWAP during first 30min = compressed open. Break in trend direction = ride with wide stop, large target</li>
+                  <li>Volume on the inside bar should be &lt; prior candle — confirms genuine compression, not balanced two-sided flow</li>
+                  <li>Multiple inside bars stacking = coil formation. The longer the compression, the larger the breakout move</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:70%"></div></div>
+                <span class="rel-pct high">70% on NR7 break</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card neutral">
+          <div class="card-header"><div class="card-name">Tweezer Tops / Bottoms</div><span class="card-type type-neutral">REVERSAL SIGNAL</span></div>
+          <div class="card-body">
+            <div class="card-diagram">
+              <svg width="110" height="130" viewBox="0 0 110 130">
+                <line x1="28" y1="22" x2="28" y2="30" stroke="#00e676" stroke-width="1.5"/>
+                <rect x="14" y="30" width="28" height="38" fill="rgba(0,230,118,0.15)" stroke="#00e676" stroke-width="1.5"/>
+                <line x1="28" y1="68" x2="28" y2="76" stroke="#00e676" stroke-width="1.2"/>
+                <line x1="68" y1="22" x2="68" y2="30" stroke="#ff3d5a" stroke-width="1.5"/>
+                <rect x="54" y="30" width="28" height="38" fill="rgba(255,61,90,0.15)" stroke="#ff3d5a" stroke-width="1.5"/>
+                <line x1="68" y1="68" x2="68" y2="76" stroke="#ff3d5a" stroke-width="1.2"/>
+                <line x1="8" y1="22" x2="100" y2="22" stroke="#f0c040" stroke-dasharray="3,2" stroke-width="1"/>
+                <text x="55" y="92" text-anchor="middle" fill="#f0c040" font-size="8" font-family="Share Tech Mono">EQUAL HIGHS</text>
+                <text x="55" y="108" text-anchor="middle" fill="#7a90a8" font-size="9" font-family="Share Tech Mono">TWEEZER TOP</text>
+              </svg>
+            </div>
+            <div class="card-info">
+              <div class="info-desc">Two consecutive candles with matching highs (Tweezer Top) or matching lows (Tweezer Bottom). The equal level signals a precise price point where the market twice rejected continuation — double confirmation of S/R.</div>
+              <div class="info-grid">
+                <div class="info-item"><span class="info-label">Equal Highs/Lows</span><span class="info-val neutral">Precise match</span></div>
+                <div class="info-item"><span class="info-label">Top = Bearish</span><span class="info-val bear">Reversal</span></div>
+                <div class="info-item"><span class="info-label">Bottom = Bullish</span><span class="info-val bull">Reversal</span></div>
+                <div class="info-item"><span class="info-label">On S/R</span><span class="info-val neutral">Much stronger</span></div>
+              </div>
+              <div class="ta-block">
+                <div class="ta-title">⬡ Advanced Context</div>
+                <ul class="ta-list">
+                  <li>The equal price level = a limit order cluster. Institutions placed orders at that exact price, defending it twice</li>
+                  <li>Strongest when formed at confirmed S/R zone (PDH, VWAP, prior HOD/LOD)</li>
+                  <li>NQ scalp: Tweezer top at RTH session high with TICK diverging = immediate short with tight stop above wick</li>
+                  <li>Tweezer bottom at VWAP −1σ on NQ during pullback in uptrend = text-book long entry</li>
+                  <li>Three-candle tweezer (triple top/bottom wick) = even stronger institutional level</li>
+                </ul>
+              </div>
+              <div class="reliability">
+                <span class="rel-label">RELIABILITY</span>
+                <div class="rel-bar"><div class="rel-fill high" style="width:71%"></div></div>
+                <span class="rel-pct high">71%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════ CONFLUENCE ═══════════════ -->
+    <div id="confluence" class="section">
+      <div class="section-header"><div><div class="section-sub">Advanced</div><div class="section-title">Confluence Trading</div></div></div>
+
+      <div class="theory-block">
+        <div class="theory-title">The Confluence Stack Framework</div>
+        <div class="theory-text">
+          <p>No single candlestick pattern is tradeable in isolation at a professional level. <strong>Confluence</strong> — the stacking of multiple independent confirming signals — is what separates high-probability setups from noise. The goal: minimum 3 independent confluence factors before committing capital.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="theory-block" style="margin-bottom:16px;">
+            <div class="theory-title">Tier 1 Confluence Factors</div>
+            <ul class="checklist">
+              <li class="ok"><span class="ck-icon">★</span><div><strong>Higher TF Structure</strong>: Pattern forms at HH, HL, LL, or LH on 15m/1H chart. Weight: 2 points.</div></li>
+              <li class="ok"><span class="ck-icon">★</span><div><strong>Key S/R Level</strong>: PDH, PDL, weekly open, VWAP, Volume POC. Weight: 2 points.</div></li>
+              <li class="ok"><span class="ck-icon">★</span><div><strong>Volume Confirmation</strong>: Pattern candle has &gt;1.5× 20-period average volume. Weight: 2 points.</div></li>
+            </ul>
+          </div>
+          <div class="theory-block">
+            <div class="theory-title">Tier 2 Confluence Factors</div>
+            <ul class="checklist">
+              <li><span class="ck-icon">◆</span><div><strong>VWAP Band</strong>: Pattern at ±1σ or ±2σ VWAP. Weight: 1 point.</div></li>
+              <li><span class="ck-icon">◆</span><div><strong>TICK Index</strong>: NYSE TICK confirming direction (&gt;+400 bull / &lt;−400 bear). Weight: 1 point.</div></li>
+              <li><span class="ck-icon">◆</span><div><strong>NQ/ES Correlation</strong>: Both indices forming same pattern direction. Weight: 1 point.</div></li>
+              <li><span class="ck-icon">◆</span><div><strong>RTH Session Timing</strong>: Pattern in RTH open or power hour. Weight: 1 point.</div></li>
+              <li><span class="ck-icon">◆</span><div><strong>Delta Confirmation</strong>: Footprint delta confirms pattern direction. Weight: 1 point.</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="theory-block">
+            <div class="theory-title">Example: A+ NQ Long Setup</div>
+            <div class="theory-text" style="margin-bottom:12px;">
+              <p>Following is what a maximum-confluence NQ long scalp looks like in practice:</p>
+            </div>
+            <ul class="checklist">
+              <li class="ok"><span class="ck-icon">✓</span>NQ pulling back in confirmed 15m uptrend (HH/HL structure intact)</li>
+              <li class="ok"><span class="ck-icon">✓</span>Pullback reaches VWAP −1σ which coincides with prior day high (PDH) — dual S/R</li>
+              <li class="ok"><span class="ck-icon">✓</span>Bullish engulfing forms on 3m chart at that level</li>
+              <li class="ok"><span class="ck-icon">✓</span>Volume on engulfing candle is 2.1× 20-period average</li>
+              <li class="ok"><span class="ck-icon">✓</span>NYSE TICK reading +380 and rising</li>
+              <li class="ok"><span class="ck-icon">✓</span>ES also forming bullish hammer at its own VWAP level</li>
+              <li class="ok"><span class="ck-icon">✓</span>Session: 10:15 ET (active morning session)</li>
+              <li class="ok"><span class="ck-icon">✓</span>Footprint shows positive delta absorption at the wick low</li>
+            </ul>
+            <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--bull);">
+              <div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;letter-spacing:2px;text-transform:uppercase;">Score</div>
+              <div style="font-family:var(--sans);font-size:28px;font-weight:900;color:var(--bull);">9/10</div>
+              <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Execute with full size. Stop 2 ticks below engulfing low. Target +1σ VWAP or prior swing high.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">Pattern Failure Analysis</div>
+        <div class="theory-text">
+          <p>Understanding <strong>why patterns fail</strong> is as important as recognizing when they form. A failed pattern is often a more powerful signal in the opposite direction than the original pattern would have been in the expected direction.</p>
+        </div>
+        <table class="mtf-table" style="margin-top:12px;">
+          <thead><tr><th>Pattern</th><th>Failure Condition</th><th>Failure Signal</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Bullish Engulfing</td><td>Next candle closes below engulfing low</td><td>Strong bearish continuation</td><td>Flip short with stop above engulfing high</td></tr>
+            <tr><td>Hammer</td><td>Price breaks below hammer low on next candle</td><td>Capitulation, downtrend acceleration</td><td>Exit long immediately; potential short entry</td></tr>
+            <tr><td>NR7 Breakout</td><td>Price reverses back through NR7 range within 2 candles</td><td>False breakout / stop hunt</td><td>Fade the original direction; target opposite extreme</td></tr>
+            <tr><td>Morning Star</td><td>C3 closes fail to exceed 50% of C1</td><td>Weak bulls; bearish continuation likely</td><td>Stay flat or short on next bearish confirmation</td></tr>
+            <tr><td>Three White Soldiers</td><td>4th candle is large bearish engulfing</td><td>Exhaustion / distribution top</td><td>Aggressively short; pattern failure amplifies reversal</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════ RISK ═══════════════ -->
+    <div id="risk" class="section">
+      <div class="section-header"><div><div class="section-sub">Advanced</div><div class="section-title">Risk Management</div></div></div>
+
+      <div class="two-col">
+        <div class="theory-block">
+          <div class="theory-title">Stop Loss Placement by Pattern</div>
+          <ul class="checklist">
+            <li><span class="ck-icon">▶</span><div><strong>Hammer / Dragonfly Doji</strong>: Stop 1–2 ticks below wick low. The wick low is a tested, confirmed level — if price returns there, pattern is invalidated.</div></li>
+            <li><span class="ck-icon">▶</span><div><strong>Engulfing (Bull/Bear)</strong>: Stop 2 ticks beyond the engulfing candle's extreme. Never stop inside the pattern body.</div></li>
+            <li><span class="ck-icon">▶</span><div><strong>Morning/Evening Star</strong>: Stop below/above the middle candle (the star). This is the logical invalidation point.</div></li>
+            <li><span class="ck-icon">▶</span><div><strong>Three Soldiers/Crows</strong>: Stop beyond the first candle's extreme. Pattern fails only if price returns entirely through the origin of the move.</div></li>
+            <li class="warn"><span class="ck-icon">⚠</span><div><strong>NQ/ES</strong>: Always account for 1–2 tick spread + commission. A 4-tick stop on NQ = $20 risk per contract. Size accordingly.</div></li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <div class="theory-title">Position Sizing Framework</div>
+          <div class="theory-text">
+            <p><strong>1% Rule:</strong> Risk no more than 1% of account per trade on any candlestick signal.</p>
+            <p><strong>Formula:</strong> <span class="highlight">Contracts = (Account × Risk%) / (Stop Distance × Contract Value)</span></p>
+            <p><strong>Example NQ:</strong> $50,000 account × 1% = $500 max risk. Stop = 8 ticks = $40. 500/40 = 12.5 → 12 contracts max.</p>
+            <p><strong>Scaling rules:</strong></p>
+            <p>· Confluence score 8–10: Full size (1% risk)<br>
+            · Confluence score 6–7: Half size (0.5% risk)<br>
+            · Confluence score &lt;6: Do not trade</p>
+            <p><strong>Partial profits:</strong> Take 50% off at 1× risk, move stop to breakeven. Let remainder run to target.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">R:R Requirements by Pattern Quality</div>
+        <table class="mtf-table" style="margin-top:10px;">
+          <thead><tr><th>Pattern Quality</th><th>Min R:R Required</th><th>NQ Tick Target (example 6T stop)</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td><span class="annotation ann-ok">A+ (8–10 confluence)</span></td><td>1.5:1 minimum</td><td>9+ ticks</td><td>High probability; accept tighter R:R due to win rate</td></tr>
+            <tr><td><span class="annotation ann-info">A (6–7 confluence)</span></td><td>2:1 minimum</td><td>12+ ticks</td><td>Standard requirement; don't compromise on this</td></tr>
+            <tr><td><span class="annotation ann-warn">B (5 confluence)</span></td><td>3:1 minimum</td><td>18+ ticks</td><td>Lower win rate means you need larger winners to stay profitable</td></tr>
+            <tr><td><span class="annotation ann-warn">&lt;5 confluence</span><td>Do not trade</td><td>N/A</td><td>Below this threshold the pattern has no statistical edge</td></tr></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PLAYBOOK ═══════════════ -->
+    <div id="playbook" class="section">
+      <div class="section-header"><div><div class="section-sub">Advanced</div><div class="section-title">NQ/ES Scalping Playbook</div></div></div>
+
+      <div class="theory-block">
+        <div class="theory-title">Pre-Market Preparation Checklist</div>
+        <ul class="checklist">
+          <li class="ok"><span class="ck-icon">1</span>Mark PDH, PDL, PDC (prior day high, low, close) on the chart</li>
+          <li class="ok"><span class="ck-icon">2</span>Identify overnight range high/low — key intraday reference levels</li>
+          <li class="ok"><span class="ck-icon">3</span>Note weekly open and monthly open levels</li>
+          <li class="ok"><span class="ck-icon">4</span>Check economic calendar — high-impact news within 30min of trade = no trade or extreme caution</li>
+          <li class="ok"><span class="ck-icon">5</span>Assess daily chart structure: uptrend / downtrend / range. This is your bias</li>
+          <li class="ok"><span class="ck-icon">6</span>Calculate daily ATR (20-period): defines realistic target range for the session</li>
+          <li class="warn"><span class="ck-icon">⚠</span>Fed days (FOMC), CPI days, NFP: Reduce size to 25% or stand aside until post-event structure forms</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="theory-block">
+          <div class="theory-title">Setup #1: Opening Drive Continuation</div>
+          <div class="theory-text">
+            <p><strong>Time:</strong> 9:30–10:00 ET</p>
+            <p><strong>Pattern:</strong> Three White Soldiers OR Marubozu candle on 1m/3m in direction of gap/overnight bias</p>
+            <p><strong>Entry:</strong> First 1m pullback that holds VWAP after the opening drive. Look for inside bar or doji at VWAP — enter on breakout in direction of drive.</p>
+            <p><strong>Stop:</strong> Below VWAP (for long) or above VWAP (for short).</p>
+            <p><strong>Target:</strong> PDH (if gap up) or PDL (if gap down). Scale out 50% at 8 ticks, trail remainder.</p>
+            <p><strong>Invalidation:</strong> First 5m candle closes against the gap direction. Bias is wrong — stand aside.</p>
+          </div>
+        </div>
+
+        <div class="theory-block">
+          <div class="theory-title">Setup #2: VWAP Reclaim / Rejection</div>
+          <div class="theory-text">
+            <p><strong>Time:</strong> 10:00–11:30 ET or 14:00–15:00 ET</p>
+            <p><strong>Pattern (Long):</strong> Bullish engulfing or hammer at VWAP −1σ. Price reclaims VWAP with volume.</p>
+            <p><strong>Pattern (Short):</strong> Shooting star or bearish engulfing at VWAP +1σ. Rejection confirmed.</p>
+            <p><strong>Entry:</strong> Close of confirming candle or retest of VWAP line.</p>
+            <p><strong>Stop:</strong> 1 ATR below the setup candle low (long) or above high (short).</p>
+            <p><strong>Target:</strong> Opposite VWAP band (+1σ for long from −1σ). R:R typically 2.5–4:1.</p>
+          </div>
+        </div>
+
+        <div class="theory-block">
+          <div class="theory-title">Setup #3: NR7 Compression Breakout</div>
+          <div class="theory-text">
+            <p><strong>Time:</strong> Any session with trending structure (not midday)</p>
+            <p><strong>Pattern:</strong> NR7 inside bar identified on 5m chart, aligned with 15m trend direction.</p>
+            <p><strong>Entry:</strong> 1 tick above NR7 high (long) or 1 tick below NR7 low (short) — stop-limit order pre-placed.</p>
+            <p><strong>Stop:</strong> Opposite side of NR7 range + 2 ticks buffer.</p>
+            <p><strong>Target:</strong> 3× NR7 range projected from breakout point. NR7 breakouts often deliver 3–5× range expansion.</p>
+            <p><strong>Edge:</strong> NR7 identifies volatility contraction. Market science dictates volatility alternates between contraction and expansion.</p>
+          </div>
+        </div>
+
+        <div class="theory-block">
+          <div class="theory-title">Setup #4: Power Hour Reversal</div>
+          <div class="theory-text">
+            <p><strong>Time:</strong> 15:00–16:00 ET</p>
+            <p><strong>Pattern:</strong> Any reversal pattern (Morning Star, Engulfing, Tweezer) at a key intraday level — often the opposite extreme of the day's range.</p>
+            <p><strong>Entry:</strong> After pattern completion + TICK index turn. Institutions are rebalancing portfolios; reversals at extremes carry very high intraday mean reversion probability.</p>
+            <p><strong>Stop:</strong> Beyond pattern extreme.</p>
+            <p><strong>Target:</strong> VWAP or day's midpoint. Don't hold through the 4:00 PM close on futures scalps.</p>
+            <p><strong>Special note:</strong> Power hour reversals often align with end-of-day institutional rebalancing flows that aren't visible on candlestick charts alone — use AD Line direction as confirmation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="theory-title">Trading Psychology — Candlestick Discipline Rules</div>
+        <ul class="checklist" style="column-count:2;column-gap:12px;">
+          <li class="ok"><span class="ck-icon">✓</span>Wait for pattern completion — never anticipate a candle before it closes</li>
+          <li class="ok"><span class="ck-icon">✓</span>Document every trade with the confluence score and pattern name</li>
+          <li class="warn"><span class="ck-icon">✗</span>Never move a stop loss against your position after entry</li>
+          <li class="warn"><span class="ck-icon">✗</span>Never trade a pattern during a high-impact news event window ±5min</li>
+          <li class="ok"><span class="ck-icon">✓</span>Treat pattern failures as signals — failed bull patterns often short better than bear patterns</li>
+          <li class="warn"><span class="ck-icon">✗</span>Avoid revenge trading after a stop-out — the next pattern must earn its own score</li>
+          <li class="ok"><span class="ck-icon">✓</span>After 3 consecutive losses in a session, reduce size by 50% for remainder of day</li>
+          <li class="ok"><span class="ck-icon">✓</span>Mark your best setups each day — pattern recognition improves with systematic review</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PSYCH: EMOTIONAL DISCIPLINE ═══════════════ -->
+    <div id="psych-discipline" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub" style="color:var(--psych)">Market Psychology</div>
+          <div class="section-title">Emotional Discipline</div>
+        </div>
+        <span class="annotation" style="background:var(--psych-bg);color:var(--psych);border:1px solid var(--psych-border);">● FOUNDATIONAL</span>
+      </div>
+
+      <div class="theory-block" style="border-left:3px solid var(--psych);">
+        <div class="theory-title" style="color:var(--psych)">The Core Truth</div>
+        <div class="theory-text">
+          <p>Your edge in the market is not your pattern recognition — it's your ability to <strong>execute your edge consistently</strong> while your emotions are working against you. Every trader eventually develops a system that works. The ones who fail do so not because their system is wrong, but because they cannot follow it under pressure. <span style="color:var(--psych)">Discipline is the edge.</span></p>
+          <p>The market is specifically designed to exploit emotional vulnerabilities. Every stop hunt, every false breakout, every gap that reverses — these are not random. They are price moving through areas where retail emotional decisions cluster. Understanding your own emotional architecture is not optional — it's the foundation everything else is built on.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <!-- FOMO -->
+          <div class="psych-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--bear);margin-bottom:16px;">
+            <div style="padding:12px 18px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-bright);">FOMO</div>
+              <span class="psych-badge danger">CRITICAL THREAT</span>
+            </div>
+            <div class="psych-card-body">
+              <div class="psych-block danger">
+                <div class="psych-block-title">What It Is</div>
+                <div class="psych-block-text">Fear Of Missing Out. You watch NQ run 40 ticks without you, then chase the move at the worst possible entry — the extended top. <strong>FOMO is not a trading strategy. It is a donation mechanism.</strong> Every FOMO entry you take funds the institutional traders who planned that exact move.</div>
+              </div>
+              <div class="psych-block danger">
+                <div class="psych-block-title">How It Manifests in Scalping</div>
+                <div class="psych-block-text">
+                  · Entering after a 3WS pattern has already run 20 ticks<br>
+                  · Breaking your confluence scoring system because "it looks strong"<br>
+                  · Increasing size mid-run because you "missed the move"<br>
+                  · Opening a position during a news spike without a setup
+                </div>
+              </div>
+              <div class="psych-block ok">
+                <div class="psych-block-title">The Reframe</div>
+                <div class="psych-block-text"><strong>There is always another setup.</strong> NQ prints hundreds of setups per session. The one you missed is not special. A missed trade costs you $0. A FOMO trade costs you real capital. Repeat: <span class="p-ok">missing a trade is free. Taking a bad one is not.</span></div>
+              </div>
+              <div class="psych-block caution">
+                <div class="psych-block-title">Protocol</div>
+                <div class="psych-block-text">When you feel FOMO: <strong>Do nothing for 60 seconds.</strong> Write down what the setup would score on your confluence system. If it scores &lt;6, you don't trade it. Close the chart for 2 minutes and reset.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revenge Trading -->
+          <div class="psych-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--bear);margin-bottom:16px;">
+            <div style="padding:12px 18px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-bright);">Revenge Trading</div>
+              <span class="psych-badge danger">ACCOUNT KILLER</span>
+            </div>
+            <div class="psych-card-body">
+              <div class="psych-block danger">
+                <div class="psych-block-title">The Mechanism</div>
+                <div class="psych-block-text">You take a loss. Your brain registers this as a <strong>threat</strong>, not a data point. The amygdala activates. Cortisol spikes. Rational prefrontal cortex goes offline. You now operate on pure emotional drive — the need to "get it back." You size up, skip your process, force trades. The market doesn't care that you need to recover. It punishes desperation.</div>
+              </div>
+              <div class="psych-block danger">
+                <div class="psych-block-title">The Damage Pattern</div>
+                <div class="psych-block-text">Most traders who blow accounts do so in a single session — not slowly over time. One loss → revenge trade at 2× size → larger loss → desperation trade at 4× size → account damage. The initial loss was small. The revenge trades compounded it into a catastrophe.</div>
+              </div>
+              <div class="psych-block ok">
+                <div class="psych-block-title">Hard Rules That Prevent It</div>
+                <div class="psych-block-text">
+                  <span class="p-ok">Rule 1:</span> After any loss, minimum 5-minute mandatory break before next trade.<br>
+                  <span class="p-ok">Rule 2:</span> 2 consecutive losses in a session = reduce size to 50% for rest of day.<br>
+                  <span class="p-ok">Rule 3:</span> 3 consecutive losses = session is over. Log, review, close platform.<br>
+                  <span class="p-ok">Rule 4:</span> Your next trade after a loss must score the same or higher than your standard threshold. The loss does not lower the bar — it raises it.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Tilt -->
+          <div class="psych-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--neutral);margin-bottom:16px;">
+            <div style="padding:12px 18px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-bright);">Tilt</div>
+              <span class="psych-badge caution">HIGH RISK</span>
+            </div>
+            <div class="psych-card-body">
+              <div class="psych-block caution">
+                <div class="psych-block-title">What Tilt Actually Is</div>
+                <div class="psych-block-text">Tilt is not just anger. It's any <strong>emotional state that degrades decision quality</strong>. This includes euphoria after wins (overconfidence tilt), frustration after a missed trade (FOMO tilt), boredom during slow markets (action-seeking tilt), and physical fatigue or stress from outside life. All of these degrade the prefrontal processing that pattern recognition requires.</div>
+              </div>
+              <div class="psych-block caution">
+                <div class="psych-block-title">Tilt Signals — Know Your Tells</div>
+                <div class="psych-block-text">
+                  <strong>Physical:</strong> Jaw tension, faster breathing, forward lean<br>
+                  <strong>Behavioral:</strong> Clicking faster, skipping confirmation step<br>
+                  <strong>Cognitive:</strong> "I know this is going to work" certainty<br>
+                  <strong>Pattern:</strong> Taking trades you wouldn't take in a journal review<br><br>
+                  <span class="p-caution">Your job is to notice these signals before they cost you money, not after.</span>
+                </div>
+              </div>
+              <div class="psych-block ok">
+                <div class="psych-block-title">The Tilt Recovery Protocol</div>
+                <div class="psych-block-text">
+                  1. Step away from the screen — minimum 10 minutes<br>
+                  2. Box breathing: 4 counts in, 4 hold, 4 out, 4 hold — 3 cycles<br>
+                  3. Review your last 3 trades objectively in your journal<br>
+                  4. Ask: "Would I take this next trade if I was flat on the day?"<br>
+                  5. If the answer is no — don't take it.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overconfidence -->
+          <div class="psych-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--neutral);margin-bottom:16px;">
+            <div style="padding:12px 18px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-bright);">Overconfidence</div>
+              <span class="psych-badge caution">WIN STREAK RISK</span>
+            </div>
+            <div class="psych-card-body">
+              <div class="psych-block caution">
+                <div class="psych-block-title">The Win Streak Trap</div>
+                <div class="psych-block-text">After 4–5 consecutive wins, the brain releases dopamine and begins to <strong>underestimate risk</strong>. You start sizing up without justification, holding winners past targets, and taking setups below your minimum score. The market doesn't care about your streak — it will hand you a loss that wipes out your last 3 wins if you drop your discipline.</div>
+              </div>
+              <div class="psych-block ok">
+                <div class="psych-block-title">The Counter-Measure</div>
+                <div class="psych-block-text">After any win streak of 4+: <strong>keep size flat, tighten the score threshold to 7+</strong>, and review each win critically. Ask — was that skill or did the market just go my way? Don't increase size until you can clearly articulate why each win was structurally correct, not just lucky.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Emotional State Meter -->
+          <div class="theory-block" style="border-left-color:var(--psych);">
+            <div class="theory-title" style="color:var(--psych)">Trading State Spectrum</div>
+            <div class="state-meter">
+              <div class="state-zone zone-cold">
+                <div class="state-zone-label">Cold / Flat</div>
+                <div class="state-zone-desc">Detached, mechanical. Best for execution. Trade normally.</div>
+              </div>
+              <div class="state-zone zone-optimal">
+                <div class="state-zone-label">● Optimal</div>
+                <div class="state-zone-desc">Calm focus, clear pattern recognition. This is the zone.</div>
+              </div>
+              <div class="state-zone zone-hot">
+                <div class="state-zone-label">Elevated</div>
+                <div class="state-zone-desc">Excited or frustrated. Reduce size 50%. Slow down.</div>
+              </div>
+              <div class="state-zone zone-blown">
+                <div class="state-zone-label">⚠ Blown</div>
+                <div class="state-zone-desc">Angry, desperate, euphoric. Stop trading. Close platform.</div>
+              </div>
+            </div>
+            <div class="theory-text" style="font-size:11px;"><strong>Check your state before every trade.</strong> Take 3 seconds. Locate yourself on this spectrum. The market will still be there when you return to Optimal. There is no trade worth taking from the Blown state.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PSYCH: COGNITIVE BIASES ═══════════════ -->
+    <div id="psych-biases" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub" style="color:var(--psych)">Market Psychology</div>
+          <div class="section-title">Cognitive Biases</div>
+        </div>
+        <span class="annotation" style="background:var(--psych-bg);color:var(--psych);border:1px solid var(--psych-border);">● 8 CRITICAL BIASES</span>
+      </div>
+
+      <div class="theory-block" style="border-left:3px solid var(--psych);">
+        <div class="theory-title" style="color:var(--psych)">Why Biases Matter in Trading</div>
+        <div class="theory-text">
+          <p>Cognitive biases are <strong>systematic errors in thinking</strong> that evolution built into the human brain for survival — but they are catastrophically misaligned with probabilistic trading environments. The market is a system designed to feel intuitive while being statistically hostile to intuition. Every bias below is a vector that institutions exploit to extract capital from retail traders. <span style="color:var(--psych)">Awareness is the only antidote.</span></p>
+        </div>
+      </div>
+
+      <div class="bias-grid">
+
+        <div class="bias-card">
+          <div class="bias-name">Confirmation Bias</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Seeking evidence that confirms your existing position</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>You're long NQ. You now notice every bullish candle, every supportive data point. You minimize or rationalize every bearish signal. Your chart becomes a mirror reflecting what you want to see, not what is actually there.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> Holding a losing position too long because you keep finding reasons it "should" work. Ignoring the bearish engulfing forming against your position.</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Before entry, actively argue the opposite side. If you can't construct a strong bear case for a long trade, you don't understand the setup well enough to trade it.</p>
+          </div>
+        </div>
+
+        <div class="bias-card">
+          <div class="bias-name">Anchoring Bias</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Over-weighting the first piece of information received</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>You see NQ at 21,400. That number becomes your anchor. When it drops to 21,200 you see it as "cheap." When it rises to 21,600 you see it as "expensive." But the market has no memory of where you anchored. Price is where it is — not relative to your reference point.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> "It already moved 40 ticks — it can't go further." Or refusing to take a valid short because the entry is "below where I wanted."</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Price targets and stops must be derived from <em>structure</em>, not from where you first looked at the chart.</p>
+          </div>
+        </div>
+
+        <div class="bias-card">
+          <div class="bias-name">Recency Bias</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Over-weighting recent events vs. the full data set</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>After 3 losing hammer trades in a row, you stop taking hammers — even when the next one forms perfectly at a high-confluence level. After 5 winning trades, you believe the streak will continue and raise your risk. Both are recency bias distorting your probability assessment.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> Adjusting your system after a small sample of recent outcomes. The last 5 trades are statistically meaningless to your edge's expected value.</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Evaluate your system on 50+ trade samples minimum. A single week of outcomes tells you nothing about edge.</p>
+          </div>
+        </div>
+
+        <div class="bias-card">
+          <div class="bias-name">Loss Aversion</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Losses feel ~2.5× more painful than equivalent gains feel good</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>Kahneman & Tversky's research shows humans feel losses approximately 2.5× more intensely than gains of equal size. This means your emotional response to a −$500 loss is equivalent to the joy of a +$1,250 gain. This asymmetry distorts every risk decision you make.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> Moving stops to avoid realizing a loss. Exiting winners too early to "lock in" a gain. Both behaviors destroy R:R over time.</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Pre-commit your stops and targets <em>before</em> entry. Once in a trade, your only job is to manage the exit you already planned.</p>
+          </div>
+        </div>
+
+        <div class="bias-card">
+          <div class="bias-name">Gamblers' Fallacy</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Believing past independent events influence future probabilities</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>"I've had 4 losing trades in a row — I'm due for a winner." This is false. Each trade is an independent event. Your next setup has exactly the same probability of success as your first setup of the day, regardless of what came before it.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> Sizing up after a losing streak because you feel you're "owed" a win. Martingale-style position increases are built entirely on this fallacy.</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Evaluate every trade on its own merits. The market has no memory. Your streak is irrelevant to the next setup's probability.</p>
+          </div>
+        </div>
+
+        <div class="bias-card">
+          <div class="bias-name">Sunk Cost Fallacy</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Holding a position because of what you've already lost in it</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>"I'm already down 15 ticks — I can't exit now." The 15 ticks you're down are already gone regardless of what you do next. The only question is: given the current structure, is this trade still valid? If not, the correct action is to exit — the prior loss is irrelevant to that decision.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> Holding through stop levels. Averaging into losing positions. Converting scalp trades into "investments" when they go wrong.</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Ask "If I were flat right now, would I enter this trade at this price?" If no — exit.</p>
+          </div>
+        </div>
+
+        <div class="bias-card">
+          <div class="bias-name">Availability Heuristic</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Judging probability based on how easily examples come to mind</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>The last time NQ crashed 200 ticks on a news spike was vivid and terrifying. Now every time you're in a long, that memory activates and makes you exit prematurely. Conversely, after an easy trending day you overestimate how often those occur.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> Making risk decisions based on emotional memories rather than statistical base rates. Your journal data matters more than your memory.</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Track your actual outcomes in a journal. Make decisions from data, not from the vividness of past experiences.</p>
+          </div>
+        </div>
+
+        <div class="bias-card">
+          <div class="bias-name">Narrative Fallacy</div>
+          <div class="bias-definition" style="font-size:10px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">Constructing a story to explain what is actually random or complex</div>
+          <div class="psych-block-text" style="font-size:12px;color:var(--text);line-height:1.7;">
+            <p>"NQ is going to rally because the Fed pivoted and tech earnings are strong and the chart looks like a cup and handle." You've constructed a narrative that feels coherent and convincing. The market doesn't care about your narrative — it responds to order flow, which is the aggregate of thousands of competing narratives.</p>
+            <p style="margin-top:8px;"><strong>Trading manifestation:</strong> Over-trading in the direction of your macro thesis. Ignoring bearish signals because they don't fit your story.</p>
+            <p style="margin-top:8px;color:var(--psych);">Fix: Trade the structure and pattern in front of you. Your macro thesis informs bias — it does not override price action.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="theory-block" style="border-left:3px solid var(--psych);">
+        <div class="theory-title" style="color:var(--psych)">The Bias Audit — Weekly Practice</div>
+        <div class="theory-text">
+          <p>At the end of each trading week, review your trade log and tag each losing trade with the bias that contributed to it. Over 4–6 weeks, a pattern will emerge — most traders have 1–2 dominant biases that account for the majority of their losses. Once identified, you build a specific pre-trade checklist item to counter that specific bias. <strong>Self-knowledge is a trading edge.</strong></p>
+        </div>
+        <table class="mtf-table" style="margin-top:12px;">
+          <thead><tr><th>Bias</th><th>Key Question to Ask Before Every Trade</th><th>Counter Action</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--psych)">Confirmation</td><td>What is the strongest argument AGAINST this trade?</td><td>Write down the bear case before entry</td></tr>
+            <tr><td style="color:var(--psych)">Anchoring</td><td>Am I placing this stop/target based on structure or a reference price?</td><td>Draw S/R levels before looking at current price</td></tr>
+            <tr><td style="color:var(--psych)">Recency</td><td>Am I changing my system based on fewer than 50 trades?</td><td>Review 50-trade stats before any system change</td></tr>
+            <tr><td style="color:var(--psych)">Loss Aversion</td><td>Are my stop and target already defined and locked?</td><td>Pre-commit entries, stops, and targets before market open</td></tr>
+            <tr><td style="color:var(--psych)">Sunk Cost</td><td>Would I enter this trade right now if I were flat?</td><td>If no — exit immediately regardless of current P&L</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PSYCH: MENTAL MODELS ═══════════════ -->
+    <div id="psych-models" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub" style="color:var(--psych)">Market Psychology</div>
+          <div class="section-title">Mental Models</div>
+        </div>
+        <span class="annotation" style="background:var(--psych-bg);color:var(--psych);border:1px solid var(--psych-border);">● DECISION FRAMEWORKS</span>
+      </div>
+
+      <div class="theory-block" style="border-left:3px solid var(--psych);">
+        <div class="theory-title" style="color:var(--psych)">What Mental Models Are</div>
+        <div class="theory-text">
+          <p>A mental model is a <strong>compressed framework for making decisions under uncertainty</strong>. Trading requires rapid decisions with incomplete information under emotional pressure. Without pre-built mental models, you default to emotion and heuristic shortcuts — precisely what loses money. The models below are the ones that most directly apply to intraday futures scalping.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+
+        <div class="model-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--psych);padding:0;">
+          <div style="padding:14px 18px 10px;border-bottom:1px solid var(--border);">
+            <div style="font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--psych);">Expected Value Thinking</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px;letter-spacing:1px;">MODEL #1 — FOUNDATIONAL</div>
+          </div>
+          <div style="padding:14px 18px;">
+            <div class="model-body">
+              <p><strong>The Model:</strong> Every trade is not about being right — it's about whether the setup has a <span style="color:var(--psych)">positive expected value (EV)</span> over many repetitions.</p>
+              <p style="margin-top:8px;"><strong>Formula:</strong> EV = (Win Rate × Avg Win) − (Loss Rate × Avg Loss)</p>
+              <p style="margin-top:8px;"><strong>Example:</strong> 45% win rate, avg win +$300, avg loss −$100.<br>EV = (0.45 × $300) − (0.55 × $100) = $135 − $55 = <span style="color:var(--bull)">+$80 per trade.</span></p>
+              <p style="margin-top:8px;"><strong>The implication:</strong> You can be wrong more than half the time and still be profitable. Conversely, a 70% win rate with poor R:R is a losing system. Stop tracking win rate. Start tracking EV.</p>
+              <p style="margin-top:8px;color:var(--psych);">Application: Before any setup modification, calculate how it affects your EV — not just your win rate. Tighter stops increase win frequency but decrease avg win. The math must support the change.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--psych);padding:0;">
+          <div style="padding:14px 18px 10px;border-bottom:1px solid var(--border);">
+            <div style="font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--psych);">Process vs. Outcome</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px;letter-spacing:1px;">MODEL #2 — CORE DISCIPLINE</div>
+          </div>
+          <div style="padding:14px 18px;">
+            <div class="model-body">
+              <p><strong>The Model:</strong> In trading, a <strong>good process can produce a bad outcome</strong> and a bad process can produce a good outcome — especially in the short term. Judging your decisions by outcomes is called <span style="color:var(--bear)">resulting</span>, and it is how amateurs think.</p>
+              <p style="margin-top:8px;"><strong>Correct framing:</strong> You took a textbook Morning Star setup at VWAP −1σ with 8/10 confluence. It got stopped out. That was still a <span style="color:var(--bull)">good trade</span>. You took a FOMO entry with no setup and made 20 ticks. That was still a <span style="color:var(--bear)">bad trade.</span></p>
+              <p style="margin-top:8px;color:var(--psych);">Application: Evaluate every trade on its process quality, not its P&L outcome. Over 100+ trades, good process produces good outcomes. In any single trade, randomness dominates.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--psych);padding:0;">
+          <div style="padding:14px 18px 10px;border-bottom:1px solid var(--border);">
+            <div style="font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--psych);">Second-Order Thinking</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px;letter-spacing:1px;">MODEL #3 — EDGE CREATION</div>
+          </div>
+          <div style="padding:14px 18px;">
+            <div class="model-body">
+              <p><strong>The Model:</strong> First-order thinking asks "what happens next?" Second-order thinking asks <span style="color:var(--psych)">"what happens after what happens next?"</span></p>
+              <p style="margin-top:8px;"><strong>First order:</strong> "NQ is forming a hammer at support — go long."<br>
+              <strong>Second order:</strong> "If I'm long here and it works, where does price stall? If it fails, where are the trapped longs that will accelerate the move down? What does the failure look like and how fast will I recognize it?"</p>
+              <p style="margin-top:8px;color:var(--psych);">Application: Before entry, map out the full scenario tree — what does success look like, what does failure look like, and what is your response to each. Traders who only think about the win are blindsided by losses.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--psych);padding:0;">
+          <div style="padding:14px 18px 10px;border-bottom:1px solid var(--border);">
+            <div style="font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--psych);">Probabilistic Thinking</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px;letter-spacing:1px;">MODEL #4 — MINDSET RESET</div>
+          </div>
+          <div style="padding:14px 18px;">
+            <div class="model-body">
+              <p><strong>The Model:</strong> No individual trade outcome is meaningful. Every setup you take is a sample draw from a probability distribution. <strong>You don't know which draw you're on.</strong> Your edge only manifests across many draws.</p>
+              <p style="margin-top:8px;">This means: <span style="color:var(--bull)">you must be comfortable with losing individual trades.</span> A system with 70% reliability still loses 3 out of every 10 trades. Those 3 losses don't mean the system is broken. They mean the system is working exactly as designed.</p>
+              <p style="margin-top:8px;color:var(--psych);">Application: After a loss, your internal monologue should be: "That was one expected sample from my probability distribution. My job is to take the next valid setup at full process quality."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--psych);padding:0;">
+          <div style="padding:14px 18px 10px;border-bottom:1px solid var(--border);">
+            <div style="font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--psych);">Inversion</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px;letter-spacing:1px;">MODEL #5 — RISK MANAGEMENT</div>
+          </div>
+          <div style="padding:14px 18px;">
+            <div class="model-body">
+              <p><strong>The Model (Charlie Munger):</strong> "Invert, always invert." Instead of asking "how do I make money today?" ask <span style="color:var(--psych)">"what would guarantee I lose money today, and how do I avoid all of those things?"</span></p>
+              <p style="margin-top:8px;"><strong>Applied:</strong> List every behavior that reliably produces losses — revenge trading, FOMO entries, no stop losses, trading during news, overtrading midday, averaging down. Now build rules that make each of these impossible or explicitly prohibited.</p>
+              <p style="margin-top:8px;color:var(--psych);">Application: Your pre-session checklist should be a list of things you will NOT do, as much as things you will do. Avoiding catastrophic loss is more important than capturing every gain.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card" style="background:var(--panel);border:1px solid var(--border);border-top:2px solid var(--psych);padding:0;">
+          <div style="padding:14px 18px 10px;border-bottom:1px solid var(--border);">
+            <div style="font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--psych);">The Surgeon Model</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px;letter-spacing:1px;">MODEL #6 — EXECUTION QUALITY</div>
+          </div>
+          <div style="padding:14px 18px;">
+            <div class="model-body">
+              <p><strong>The Model:</strong> A surgeon doesn't abandon an operation because they're tired or frustrated. They either perform at full standard — or they hand off to someone else. <strong>There is no partial standard.</strong></p>
+              <p style="margin-top:8px;">Trading demands the same. You either execute your system with 100% process fidelity — or you don't trade. There is no "I'll just take a quick trade without checking confluence." That is not trading. That is gambling with a chart open.</p>
+              <p style="margin-top:8px;color:var(--psych);">Application: Before every trade, ask — "Am I currently capable of executing this at 100% process quality?" If the answer is no (fatigue, emotion, distraction), the trade doesn't happen. Full stop.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════ PSYCH: SESSION ROUTINES ═══════════════ -->
+    <div id="psych-routine" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-sub" style="color:var(--psych)">Market Psychology</div>
+          <div class="section-title">Session Routines & Mindset</div>
+        </div>
+        <span class="annotation" style="background:var(--psych-bg);color:var(--psych);border:1px solid var(--psych-border);">● DAILY STRUCTURE</span>
+      </div>
+
+      <div class="theory-block" style="border-left:3px solid var(--psych);">
+        <div class="theory-title" style="color:var(--psych)">Why Routines Are Non-Negotiable</div>
+        <div class="theory-text">
+          <p>Elite performance in any high-stakes domain — surgery, professional sports, military operations — is built on <strong>pre-performance routines</strong> that produce consistent psychological and cognitive states. Trading is no different. Your enemy is variability in your own mental state. A routine reduces that variability by creating a reliable pathway into your optimal trading state, and a controlled exit that prevents carryover of losses into the next session.</p>
+          <p style="margin-top:10px;">Without a pre-session routine, you bring whatever emotional state you have from the rest of your life directly into your trading decisions. That state is unpredictable. The routine is the reset.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="theory-block" style="border-left:3px solid var(--psych);margin-bottom:16px;">
+            <div class="theory-title" style="color:var(--psych)">Pre-Session Routine</div>
+            <div class="routine-timeline">
+              <div class="routine-item">
+                <div class="routine-time">T−60 min</div>
+                <div class="routine-title">Physical & Mental Priming</div>
+                <div class="routine-desc">Light physical activity (10–15 min walk minimum). No heavy exercise within 2 hours of trading — elevated cortisol impairs pattern recognition. Hydrate. No alcohol the night before a trading day.</div>
+              </div>
+              <div class="routine-item">
+                <div class="routine-time">T−30 min</div>
+                <div class="routine-title">Market Prep & Bias Formation</div>
+                <div class="routine-desc">Mark PDH, PDL, weekly open, overnight range. Note key economic events. Assess daily chart structure and set directional bias. This is analysis time — not trade time. No positions open yet.</div>
+              </div>
+              <div class="routine-item">
+                <div class="routine-time">T−15 min</div>
+                <div class="routine-title">Mindset Declaration</div>
+                <div class="routine-desc">Write 2–3 sentences: your bias for the session, your max loss limit for the day, and one process rule you're focused on. The act of writing externalizes intention and reduces in-session cognitive load.</div>
+              </div>
+              <div class="routine-item">
+                <div class="routine-time">T−5 min</div>
+                <div class="routine-title">State Check</div>
+                <div class="routine-desc">Locate yourself on the emotional state spectrum. Rate 1–10 (1=scattered, 10=sharp). If below 6, delay first trade by 15 minutes minimum. The market will still be there.</div>
+              </div>
+              <div class="routine-item">
+                <div class="routine-time">T+0</div>
+                <div class="routine-title">RTH Open — Observe First 3 Minutes</div>
+                <div class="routine-desc">Never trade the first candle on open unless you have a pre-planned fade setup with pre-defined levels. Watch the opening auction. Let the market show its hand before committing capital.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="theory-block" style="border-left:3px solid var(--psych);margin-bottom:16px;">
+            <div class="theory-title" style="color:var(--psych)">Post-Session Routine</div>
+            <div class="routine-timeline">
+              <div class="routine-item">
+                <div class="routine-time">Within 30 min of close</div>
+                <div class="routine-title">Trade Journal Entry</div>
+                <div class="routine-desc">Log every trade: pattern name, confluence score, entry/exit, result, and emotional state rating at entry. The journal is your most important trading tool. Without data, you cannot improve — you can only repeat.</div>
+              </div>
+              <div class="routine-item">
+                <div class="routine-time">30–60 min post-close</div>
+                <div class="routine-title">Process Review (Not P&L Review)</div>
+                <div class="routine-desc">For each trade: did you follow your process? Tag any bias that appeared. Identify your best execution and your worst. Do NOT optimize based on what the market did after you exited. Only evaluate what you knew at entry.</div>
+              </div>
+              <div class="routine-item">
+                <div class="routine-time">Same evening</div>
+                <div class="routine-title">Complete Psychological Shutdown</div>
+                <div class="routine-desc">Close all charts. Do not check NQ price after session ends. The day is complete. Continuing to watch the market after your session breeds second-guessing and distorts your bias for the next day. What happened after you closed is irrelevant.</div>
+              </div>
+              <div class="routine-item">
+                <div class="routine-time">Weekly (Friday post-close)</div>
+                <div class="routine-title">Weekly Bias Audit</div>
+                <div class="routine-desc">Review all trades from the week. Calculate EV. Tag dominant bias patterns. Identify your single best setup and single worst decision. Set one process focus for the following week. One thing at a time.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-block" style="border-left:3px solid var(--psych);">
+        <div class="theory-title" style="color:var(--psych)">The Trading Journal — Minimum Required Fields</div>
+        <table class="mtf-table">
+          <thead><tr><th>Field</th><th>What to Record</th><th>Why It Matters</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--psych)">Date / Time</td><td>Exact entry timestamp</td><td>Identifies session patterns — are you losing primarily at open? Midday?</td></tr>
+            <tr><td style="color:var(--psych)">Instrument</td><td>NQ, ES, other</td><td>Compare performance across instruments</td></tr>
+            <tr><td style="color:var(--psych)">Setup Name</td><td>Pattern + timeframe (e.g. "Bull Engulfing 3m")</td><td>Identifies which setups are actually profitable for you</td></tr>
+            <tr><td style="color:var(--psych)">Confluence Score</td><td>Your scored checklist result (1–10)</td><td>Proves whether high-score trades outperform low-score trades</td></tr>
+            <tr><td style="color:var(--psych)">Entry / Stop / Target</td><td>Planned levels at time of entry</td><td>Distinguishes between plan and execution deviation</td></tr>
+            <tr><td style="color:var(--psych)">Actual Exit</td><td>Where and why you actually exited</td><td>Reveals early exit bias, stop-moving behavior</td></tr>
+            <tr><td style="color:var(--psych)">R:R Planned / Actual</td><td>Both ratios</td><td>If actual R:R &lt; planned consistently, you have an exit management problem</td></tr>
+            <tr><td style="color:var(--psych)">Emotional State</td><td>1–10 scale at time of entry</td><td>Likely the single most predictive variable for trade quality</td></tr>
+            <tr><td style="color:var(--psych)">Bias Tag</td><td>Any bias present (FOMO, anchoring, etc.)</td><td>Enables the weekly bias audit and targeted improvement</td></tr>
+            <tr><td style="color:var(--psych)">Process Grade</td><td>A / B / C — was process followed?</td><td>Separates process quality from outcome randomness</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col" style="margin-top:16px;">
+        <div class="theory-block" style="border-left:3px solid var(--bull);">
+          <div class="theory-title" style="color:var(--bull)">Green Flags — You're In the Zone</div>
+          <ul class="checklist">
+            <li class="ok"><span class="ck-icon">✓</span>Setups look obvious and unhurried</li>
+            <li class="ok"><span class="ck-icon">✓</span>You're comfortable watching opportunities pass without chasing</li>
+            <li class="ok"><span class="ck-icon">✓</span>Losses feel like data, not personal failures</li>
+            <li class="ok"><span class="ck-icon">✓</span>You're thinking in probabilities, not certainties</li>
+            <li class="ok"><span class="ck-icon">✓</span>Your stop placement feels logical, not emotional</li>
+            <li class="ok"><span class="ck-icon">✓</span>You feel no urgency to trade when no setup is present</li>
+          </ul>
+        </div>
+        <div class="theory-block" style="border-left:3px solid var(--bear);">
+          <div class="theory-title" style="color:var(--bear)">Red Flags — Step Back Now</div>
+          <ul class="checklist">
+            <li class="warn"><span class="ck-icon">✗</span>You feel like you "need" to be in a trade</li>
+            <li class="warn"><span class="ck-icon">✗</span>You're checking P&L more than the chart</li>
+            <li class="warn"><span class="ck-icon">✗</span>You've already moved a stop once today</li>
+            <li class="warn"><span class="ck-icon">✗</span>A loss is still occupying your thoughts</li>
+            <li class="warn"><span class="ck-icon">✗</span>You're rationalizing an entry that doesn't meet your score</li>
+            <li class="warn"><span class="ck-icon">✗</span>You feel certain about a trade's outcome</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+
+<script src="js/script.js"></script>
+</body>
+</html>
